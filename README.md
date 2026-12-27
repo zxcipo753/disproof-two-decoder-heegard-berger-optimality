@@ -50,3 +50,7 @@ To compile the self-contained manuscript on the staging system, run
 ```
 
 Recompiling can change the PDF checksum through the creation timestamp. Machine-readable citation and deposit metadata are in [CITATION.cff](CITATION.cff) and [.zenodo.json](.zenodo.json).
+
+## Lean 4 formalization
+
+The archive `HB-Lean4-verified.tar.gz` provides an end-to-end Lean 4 formalization of all six numbered results of the paper with zero custom axioms. Extract the archive and consult `LEAN_BUNDLE/README.md` and `LEAN_BUNDLE/SCOPE.md` for exact statement mappings and replay instructions.

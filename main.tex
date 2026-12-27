@@ -625,8 +625,11 @@ all length-four blocks of a smaller example. The uniform inequalities
 and the existence of the covering lists are proved above. The program
 does not construct the length-$2^{79}$ codebook.
 
+\section*{Formalization}
+A companion Lean~4 archive (\texttt{HB-Lean4-verified.tar.gz}) accompanies this preprint and provides an end-to-end machine-checked formalization of all six numbered results of the paper, including the strict rate gap exceeding $1991/24576$ bits per sample for the full-support witness at equal Hamming distortion $2^{-15}$ (codebook length $2^{79}$), the deterministic side-information witness, and the unbounded alphabet family achieving gap at least $\frac{1}{2}\log_2 q - 1$ for every integer $q \ge 2$, without custom axioms beyond Lean's standard logical foundations. Exact statement-to-declaration mappings and replay instructions appear in \texttt{README.md} and \texttt{SCOPE.md} inside the archive.
+
 \section*{Author contributions and use of AI}
-Qian Peng and Peiwei Wu conceived the research program, shaped the theoretical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+Qian Peng and Peiwei Wu conceived the research program, shaped the theoretical framework and proof strategy, reviewed and revised the manuscript and the Lean 4 formalization scope, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, Lean 4 formalization, verification scripting, and manuscript drafting.
 
 \begin{thebibliography}{9}
 \raggedright

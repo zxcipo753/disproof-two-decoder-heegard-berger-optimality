@@ -1,8 +1,8 @@
 {
-  "title": "A counterexample to single-letter optimality in the two-decoder Heegard–Berger problem",
+  "title": "A counterexample to single-letter optimality in the two-decoder Heegard\u2013Berger problem",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "creators": [
     {
       "name": "Peng, Qian",
@@ -13,7 +13,7 @@
       "orcid": "0009-0008-3096-1669"
     }
   ],
-  "description": "For two decoders with different side information, the Heegard–Berger single-letter achievable rate can strictly exceed the operational rate. We give an explicit finite joint law with full support and Hamming losses on two functions of the source. At equal distortion budgets of 2⁻¹⁵, a deterministic fixed-length code achieves at most 96257/4096 bits per sample, while the closed single-letter region requires more than 579533/24576. The gap exceeds 1991/24576 bits per sample. A permutation matches complementary records across positions. A posterior entropy inequality and a fourth-moment bound control all single-letter auxiliary laws. A separate family with deterministic side information gives an additive gap of at least (log₂ q)/2 − 1 at vanishing expected loss as the finite alphabets grow.",
+  "description": "For two decoders with different side information, the Heegard\u2013Berger single-letter achievable rate can strictly exceed the operational rate. We give an explicit finite joint law with full support and Hamming losses on two functions of the source. At equal distortion budgets of 2\u207b\u00b9\u2075, a deterministic fixed-length code achieves at most 96257/4096 bits per sample, while the closed single-letter region requires more than 579533/24576. The gap exceeds 1991/24576 bits per sample. A permutation matches complementary records across positions. A posterior entropy inequality and a fourth-moment bound control all single-letter auxiliary laws. A separate family with deterministic side information gives an additive gap of at least (log\u2082 q)/2 \u2212 1 at vanishing expected loss as the finite alphabets grow. Version 1.0.1 attaches an end-to-end Lean 4 formalization archive (HB-Lean4-verified.tar.gz) verifying all six numbered results of the manuscript (including the > 1991/24576 bits/sample full-support separation and the (log2 q)/2 - 1 unbounded alphabet family) without custom axioms.",
   "keywords": [
     "rate-distortion theory",
     "Heegard-Berger problem",
