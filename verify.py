@@ -1,11 +1,9 @@
 #!/usr/bin/env python3
-"""Standalone offline checks for PROOF.md. Run: OMP_NUM_THREADS=1 python3 verify.py
+"""Standalone checks for the manuscript. Run: python3 -B verify.py
 
 The finite constants and mask checks use integer/rational arithmetic. The
 small-law entropy regressions use floats. No large codebook is materialized.
 """
-import os
-os.environ["OMP_NUM_THREADS"] = "1"
 if not __debug__:
     raise SystemExit("Run with assertions enabled (no -O or PYTHONOPTIMIZE).")
 
@@ -83,7 +81,6 @@ def check_bounds():
     log_norm_upper = 12 - F(7, 12)
     priced = prior - log_norm_upper - F(1, 2**13)
     assert prior == 35 and priced == 23 + F(7, 12) - F(1, 2**13)
-    assert -(47-24) < -2*log_norm_upper - F(1, 2**12)  # Phase 1 (P)
     n = 2**79
     largest_l = n//2
     # M_l = 2**(47*l) * (94*l+1), so only the multiplier needs to be stored.
@@ -99,7 +96,8 @@ def check_bounds():
     assert noise_penalty == F(1, 2**21)
     assert F(1, 2**16) + F(1, 2**39) + noise_penalty < distortion
     hb = priced - 2*K*distortion
-    assert hb > F(2358, 100) and hb - claimed_rate > F(8, 100)
+    assert (claimed_rate, hb, hb-claimed_rate) == (
+        F(96257, 4096), F(579533, 24576), F(1991, 24576))
     print("PASS  finite separation (rational bounds, incl. noisy version)")
     print("      HB rate lower bound =", hb, "  code rate upper bound =", claimed_rate)
     print("      gap lower bound =", hb-claimed_rate, "bits/sample")
@@ -109,6 +107,42 @@ def check_bounds():
         # With log S canceled, lower bound on 2**(twice the additive gap).
         assert (1 / (q*(F(1, q)+F(1, q))))**2 * q == F(q, 4)
     print("PASS  q-ary extension constants")
+
+
+def check_sharper_estimates():
+    # Square the positive sides of the two radical comparisons in Section 7.1.
+    assert (F(39, 8)**2 - 1)**2 > 512
+    assert (1 + F(39, 8)/16)/2 == F(167, 256)
+    assert 167**13 < 2**96
+    assert F(8, 13) - F(1, 2) - F(19, 8192) > F(1, 9)
+    assert F(1, 2) < (1-F(1, 4))**2
+
+    # For q=2, the field has order 16. Use the low bit as the projection.
+    # The 13 input bits are the projected constant and three field coefficients.
+    assert all(remainder(0x13, divisor) for divisor in (3, 5, 7))
+    def mul16(a, b):
+        result = 0
+        for _ in range(4):
+            if b & 1:
+                result ^= a
+            a = remainder(a << 1, 0x13)
+            b >>= 1
+        return result
+    def column(j):
+        powers = (j, mul16(j, j), mul16(j, mul16(j, j)))
+        return 1 + sum((mul16(1 << r, x) & 1) << (1+4*i+r)
+                       for i, x in enumerate(powers) for r in range(4))
+    columns = [column(j) for j in range(16)]
+    count = 0
+    for quartet in combinations(columns, 4):
+        span = {0}
+        for c in quartet:
+            span |= {a ^ c for a in span}
+        assert len(span) == 16
+        count += 1
+    assert count == 1820
+    assert 2 * (2 * 16**3)**2 * 16**2 // 2 == 2**17 * 2**17
+    print("PASS  sharper constants and 1820 four-column ranks at q=2")
 
 
 def record_set(B, k, lookup):
@@ -292,9 +326,9 @@ def check_code():
 
 
 if __name__ == "__main__":
-    assert os.environ["OMP_NUM_THREADS"] == "1" and __debug__
     check_masks()
     check_bounds()
+    check_sharper_estimates()
     check_auxiliaries()
     check_code()
     print("All checks passed.")

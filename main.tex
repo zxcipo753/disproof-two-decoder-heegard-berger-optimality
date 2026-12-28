@@ -33,18 +33,18 @@ in the two-decoder Heegard--Berger problem}
 \maketitle
 
 \begin{abstract}
-A single encoder broadcasts a description of a memoryless source to two
-decoders with different side information. We show that the Heegard--Berger
-single-letter achievable rate can strictly exceed the operational rate.
-For an explicit finite joint law with full support and two Hamming losses
-on functions of the source, the gap at equal distortions $2^{-15}$ is
-greater than $1991/24576$ bits per sample. The encoder sends the index of a
-permutation that pairs records in which the roles of side information and
-demand are interchanged. To bound every single-letter description, we
-represent local predictions by matrices and control their operator norms
-uniformly over the posterior induced by the common description. A second
-family gives an unbounded additive gap at vanishing expected loss as the
-finite alphabets grow.
+For an explicit finite memoryless source with full joint support, the
+two-decoder Heegard--Berger single-letter rate exceeds the operational
+rate by more than $1991/24576$ bits per sample at equal distortions
+$2^{-15}$. Each decoder incurs Hamming loss on a different function of
+the source. The encoder broadcasts a permutation index that pairs
+positions where each decoder knows the answer it needs at the other
+position. To bound every single-letter scheme, we compare a posterior
+entropy expression with the logarithm of the largest operator norm
+among a family of prediction matrices. The comparison is uniform
+over all finite auxiliary laws.
+With deterministic side information and growing finite alphabets, the
+additive gap at vanishing expected loss is unbounded.
 \end{abstract}
 
 \section{The two-decoder question}
@@ -54,9 +54,11 @@ different things about the source? In the scheme of Heegard and
 Berger~\cite{HB}, each decoder uses its side information to recover a
 common description and then a refinement intended for that decoder.
 For two decoders the resulting single-letter expression is achievable.
-It is exact for degraded side information, and Timo, Oechtering and
-Wigger~\cite{TOW} proved optimality under a conditional less-noisy
-ordering with additional distortion and entropy hypotheses. Whether
+It is exact for degraded side information. When the first decoder
+must recover a function $\widetilde X$ of the source at vanishing loss,
+Timo, Oechtering and Wigger~\cite[Theorem~6]{TOW} proved optimality
+if $Y_2$ is less noisy than $Y_1$ conditional on $\widetilde X$ and
+$H(\widetilde X\given Y_1)\ge H(\widetilde X\given Y_2)$. Whether
 the expression is optimal for arbitrary finite joint laws remained open.
 
 Timo, Chan and Grant~\cite{TCG} gave a counterexample to the
@@ -72,7 +74,7 @@ single-letter region at the same distortion budgets.
 
 All alphabets are finite and logarithms are to base two. The triples
 $(X_s,Y_{1s},Y_{2s})$ are independent copies of $(X,Y_1,Y_2)$. At block
-length $n$ the encoder observes only $X^n$ and sends one fixed-length
+length $n\ge1$ the encoder observes only $X^n$ and sends one fixed-length
 message of $b$ bits. Decoder $h\in\{1,2\}$ uses the message and $Y_h^n$
 to produce $\widehat A_h^n$. For bounded nonnegative losses $d_h$ the
 rate and distortions are
@@ -100,7 +102,8 @@ We take the closure of the union of all triples satisfying
  D_h\ge \E\,d_h(X,\widehat A_h)\quad(h=1,2).
 \end{equation}
 Its infimum rate is $\HB(D_1,D_2)$. This is the two-decoder bound
-of \cite{HB}, in the form of \cite[Lemma~2]{TOW}. The refinements
+of \cite{HB}, in the form of \cite[Lemma~2]{TOW}. We need no
+cardinality bounds on the finite auxiliaries. The refinements
 may be coupled given $(W,X)$. Time sharing is included by adjoining an
 independent selector to $W$, since the maximum of the averaged common
 costs is at most the average of the maxima.
@@ -130,6 +133,10 @@ deterministic side information and the same form of losses such that
 \]
 \end{theorem}
 
+The rational bounds in Theorem~\ref{thm:main} are the ones verified
+in Lean~4. Section~\ref{sec:sharper} gives a further analytic estimate
+of more than $1/9$ bit per sample for the same two finite examples.
+
 \subsection{Where the gain occurs}
 
 Suppose a decoder knows $u$ and needs $i$ at one position, and knows
@@ -140,18 +147,28 @@ the size of the set of admissible records. A single equality cuts this
 size by a factor of $q$. The challenge is to prevent the one-letter scheme
 from exploiting that equality just as efficiently.
 
-Two comparisons help locate this issue. For independent source
-components degraded in opposite orders, Watanabe~\cite{Wat} showed how
+For independent source components degraded in opposite orders,
+Watanabe~\cite{Wat} showed how
 joint coding can improve on separate coding. In that setting a single
 maximum over the two total common costs already captures the gain.
 Our lower bound applies even with this maximum replaced by the
-arithmetic mean. Also, the deterministic problem at vanishing loss
+arithmetic mean.
+
+The deterministic problem at vanishing loss
 can be viewed as two-user computation broadcast. Sun and Jafar~\cite{SJ}
 showed that an entropy converse can be loose for nonlinear demands.
+The independent-set description in \cite[Corollary~1]{MKS} gives
+another comparison. Two source letters conflict if some decoder sees the
+same side symbol and needs different answers. A random independent
+set containing the source letter can serve as $W$ with both refinements
+constant.
 Here we need a lower bound on the cost of an \emph{achievable scheme}
 optimized over all its auxiliary laws. We obtain it by conditioning on
 the common description and testing which pairs of local predictions
-are compatible with the equality.
+are compatible with the equality. For uniform independent questions,
+the scalar relaxation $\mathrm{val}^{++}$ in Ambainis's study of repeated
+CHSH games~\cite[Section~3.1]{Amb} takes the form $\rho/\sqrt S$ for our
+predicate, with $S$ and $\rho$ defined below.
 
 The proof proceeds directly from a block code and a uniform inequality
 for \eqref{eq:region}. It leaves open the exact operational
@@ -182,8 +199,9 @@ on $\U\times\J$.
 
 Let $T$ be an independent fair bit and set $X=(T,Z)$. Decoder $h$ sees
 $Y_h=(T,Q_h)$ and wants $A_h$. Its reproduction alphabet is
-$\U\sqcup\J$, of size $d=B+k$, with Hamming loss on $A_h$. The tag $T$
-specifies the following assignment.
+$\U\sqcup\J$, of size $d=B+k$, with Hamming loss on $A_h$. Both rates
+are finite even at zero distortion, by sending $X$ or taking $W=X$.
+The tag $T$ specifies the following assignment.
 \begin{center}
 \begin{tabular}{c@{\qquad}cc@{\qquad}cc}
 \toprule
@@ -208,11 +226,12 @@ otherwise. Since the side information is a function of $X$,
 
 \section{Communicating the pairing}\label{sec:code}
 
-The two lists of records selected by their tags are independent before
-the encoder acts. They usually have slightly different multiplicities.
+Conditional on the tag sequence, the two lists of records are independent.
+Their multiplicities generally differ.
 We first cover pairs of words with identical multiplicities, then charge
 the discrepancies to distortion.
 
+\begin{samepage}
 \begin{lemma}\label{lem:cover}
 For every $\ell\ge0$ one can fix a list of at most
 \[
@@ -222,6 +241,7 @@ permutations of $[\ell]$ such that any two words $z,z'$ in $E^\ell$
 of the same type satisfy $z_s=z'_{\pi(s)}$ for all $s$ for some listed
 permutation $\pi$.
 \end{lemma}
+\end{samepage}
 \begin{proof}
 A uniformly random permutation of a word is uniform on its type
 class, which has size at most $m^\ell$. For $M_\ell$ independent
@@ -469,7 +489,7 @@ Finally $(3/k)^{1/4}<1/3$ since $243<256$.
 For this lookup $S=2^{24}$, $m=2^{47}$, and $X$ has $2^{48}$
 equiprobable values. Proposition~\ref{prop:code} gives
 $\op(0,0)\le47/2$. By Proposition~\ref{prop:lower} and
-Lemma~\ref{lem:norm}, at every finite $K$,
+Lemma~\ref{lem:norm}, for every finite $K\ge0$,
 \begin{equation}\label{eq:penalty}
  \HB(D_1,D_2)\ge 35-\log\rho-2c_K-K(D_1+D_2)
  >23+\log(3/2)-2c_K-K(D_1+D_2).
@@ -580,7 +600,19 @@ from \eqref{eq:target}. We take the block length to infinity for
 each fixed finite alphabet before increasing $q$. This completes
 the proof of Theorem~\ref{thm:main}.
 
-\section{The role of the two tags}
+\section{What the prediction norm measures}\label{sec:discussion}
+
+The bound in Lemma~\ref{lem:post} is sharp over individual posteriors.
+Fix a maximizing matrix $M_t$ for the given tag and nonnegative unit
+singular vectors $x,y$ with $M_t y=\rho x$ and $M_t^\top x=\rho y$.
+Such vectors exist by maximizing the bilinear form and taking absolute
+values. Give each compatible question pair $(a,b)$ mass $x_a y_b/\rho$
+on the record selected by the two tables. The marginals are $x_a^2$
+and $y_b^2$, so the masses sum to one. The answers are deterministic
+given their own questions, and $b_z/p_z=\rho$ on the support in the
+proof of Lemma~\ref{lem:post}. This gives equality. Attainment of the
+rate bound would require posteriors that also average to the prescribed
+prior.
 
 One can see the effect of pairing directly in the prediction
 matrices. Consider two positions with tags zero and one. For a row
@@ -616,17 +648,92 @@ $R_h=A_h$. Both $(U,I)$ and $(V,J)$ are uniform on $\U\times\J$
 by the sampling description and symmetry. Thus
 $H(A_1\given Y_1)+H(A_2\given Y_2)=\log S=24$.
 
-\paragraph{Verification.}
-The companion program checks the field arithmetic, all $32640$
-unordered mask pair sums, one signed fourth moment over all $65536$
-seeds and the rational rate and distortion bounds. It also tests the
-posterior calculation on small laws in floating point and exhausts
-all length-four blocks of a smaller example. The uniform inequalities
-and the existence of the covering lists are proved above. The program
-does not construct the length-$2^{79}$ codebook.
+\newpage
+\subsection{A sharper estimate from the same fourth moments}\label{sec:sharper}
 
-\section*{Formalization}
-A companion Lean~4 archive (\texttt{HB-Lean4-verified.tar.gz}) accompanies this preprint and provides an end-to-end machine-checked formalization of all six numbered results of the paper, including the strict rate gap exceeding $1991/24576$ bits per sample for the full-support witness at equal Hamming distortion $2^{-15}$ (codebook length $2^{79}$), the deterministic side-information witness, and the unbounded alphabet family achieving gap at least $\frac{1}{2}\log_2 q - 1$ for every integer $q \ge 2$, without custom axioms beyond Lean's standard logical foundations. Exact statement-to-declaration mappings and replay instructions appear in \texttt{README.md} and \texttt{SCOPE.md} inside the archive.
+In both constructions the diagonal terms of $Z_i^2$ have a simple
+bound. Keeping them out of the maximum estimate improves the constants.
+Write $Z_i=\sum_j y_j\xi_{ij}$, where $\xi_{ij}$ is
+$(-1)^{L(g(j),i)}\epsilon_j(u)$ in Section~\ref{sec:witness} or the centered indicator of
+Section~\ref{sec:family}. Put $v=\E\xi_{ij}^2$, respectively $1$ or
+$(q-1)/q^2$. For a unit vector $y$,
+\[
+ Z_i^2=\sum_j y_j^2\xi_{ij}^2+C_i,\qquad
+ C_i=2\sum_{j<l} y_j y_l\xi_{ij}\xi_{il}.
+\]
+The first sum is at most one. Distinct unordered pairs in $C_i$ are
+orthogonal by the mask calculation or by independence and centering.
+Thus $\E C_i^2=4v^2\sum_{j<l}y_j^2y_l^2\le 2v^2$, and
+\[
+ \E\max_i Z_i^2\le 1+\E\sqrt{\sum_i C_i^2}\le 1+v\sqrt{2k}.
+\]
+For the binary lookup, the triangle inequality of Lemma~\ref{lem:norm}
+now gives
+\[
+ \frac{\rho}{\sqrt S}\le
+ \frac12\left(1+\frac{\sqrt{1+\sqrt{512}}}{16}\right)
+ <\frac{167}{256},
+\]
+since $1+\sqrt{512}<(39/8)^2$. As $167^{13}<2^{96}$, we have
+$\log(256/167)>8/13$. Substituting in \eqref{eq:penalty} and using
+the same code and degradation argument at $D=2^{-15}$ improves the
+gap in both models to
+\[
+ \HB(D,D)-\op(D,D)>
+ \frac8{13}-\frac12-2^{-13}-2^{-9}-2^{-12}>\frac19.
+\]
+
+For the coordinate lookup of Section~\ref{sec:family}, $v\le 1/q$ gives
+\[
+ \frac{\rho}{\sqrt S}\le\frac1q+
+ \sqrt{\frac1k+\frac{\sqrt2}{q\sqrt k}}.
+\]
+Hence $k\ge 4q^2$ suffices for $\rho\le 2\sqrt S/q$, since
+$1/4+1/\sqrt2<1$. If $k/q^2\to\infty$, substituting in
+\eqref{eq:target} reduces the one-bit loss in Section~\ref{sec:family} to
+$\log(1+\sqrt{q^2/k+\sqrt2\,q/\sqrt k})=o(1)$.
+
+The quadratic order is necessary for this norm target for $q>4$.
+Fix a column $j$ and choose $g(j)$ containing $\min(k,q)$ distinct
+labels. Whenever $u_j$ occurs in $g(j)$, choose $f(u)$ to point to
+one such occurrence. Testing on the $j$th coordinate vector gives
+$\rho^2\ge B\min(k,q)/q$. Thus $\rho^2\le4Bk/q^2$ rules out $k<q$
+and forces $k\ge q^2/4$.
+
+For a general lookup the centered indicator is
+$\ind\{L(u,j)=L(g(j),i)\}-1/q$. The upper bound uses only uniformity
+and four-wise independence of the labels in a uniformly chosen row.
+For $q=2^s$ with $s\ge1$, take $k=4q^2$ and identify the columns
+with $\F_k$. Fix a surjective binary linear map
+$\pi:\F_k\to\F_2^s$. Draw a row $u=(a_0,a_1,a_2,a_3)$ uniformly
+from $\F_2^s\times\F_k^3$ and use the label
+\[
+ L(u,j)=a_0+\pi(a_1j+a_2j^2+a_3j^3).
+\]
+Equivalently, project a uniform polynomial of degree at most three
+over $\F_k$, since its projected constant term is uniform on $\F_2^s$.
+Evaluation at four distinct points is invertible on
+the four coefficients by the Vandermonde determinant. The projected
+labels are therefore four-wise independent and uniform. This gives
+the same $\tfrac12\log q-1$ gap with $B=qk^3$ and
+$2B^2k^2/q=2^{17}q^{17}$ source letters.
+
+\section*{Verification}
+The companion program checks the field arithmetic, mask pair sums,
+a signed fourth moment and the rational comparisons. It tests the
+projected polynomial at $q=2$, compares posterior formulas numerically
+and exhausts the length-four blocks of a toy source. The uniform
+bounds and covering argument are analytic. The program does not
+construct the length-$2^{79}$ codebook.
+
+\paragraph{Formalization.}
+The companion Lean~4 archive proves all six numbered results without
+custom axioms. It includes the full-support gap $>1991/24576$ at
+$D=2^{-15}$ with block length $2^{79}$, the deterministic example
+and the family for every integer $q\ge2$. The unnumbered discussion
+in Section~\ref{sec:discussion}, including the sharper estimates in
+Section~\ref{sec:sharper}, is outside the formalization.
+The archive's \texttt{SCOPE.md} maps statements to declarations.
 
 \section*{Author contributions and use of AI}
 Qian Peng and Peiwei Wu conceived the research program, shaped the theoretical framework and proof strategy, reviewed and revised the manuscript and the Lean 4 formalization scope, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, Lean 4 formalization, verification scripting, and manuscript drafting.
@@ -663,6 +770,15 @@ H.~Sun and S.~A.~Jafar.
 On the capacity of computation broadcast.
 \emph{IEEE Trans. Inf. Theory} \textbf{66}(6), 3417--3434 (2020).
 \doi{10.1109/TIT.2019.2959760}.
+
+\bibitem{MKS}
+D.~Malak, V.~Kumar K.~P.\ and M.~R.~Deylam Salehi.
+Graph-theoretic bounds for non-linear function computation broadcast.
+\arx{2610.08202} (2026).
+
+\bibitem{Amb}
+A.~Ambainis. Optimal bounds on the classical value of the repeated CHSH game.
+\arx{2608.16439} (2026).
 
 \bibitem{Mer}
 G.~Mergen.
