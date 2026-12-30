@@ -21,12 +21,12 @@ def remainder(a, b):
     return a
 
 
-def multiply(a, b):
+def multiply(a, b, modulus=0x11D):
     value = 0
     for s in range(b.bit_length()):
         if (b >> s) & 1:
             value ^= a << s
-    return remainder(value, 0x11D)
+    return remainder(value, modulus)
 
 
 def check_masks():
@@ -110,11 +110,12 @@ def check_bounds():
 
 
 def check_sharper_estimates():
-    # Square the positive sides of the two radical comparisons in Section 7.1.
-    assert (F(39, 8)**2 - 1)**2 > 512
-    assert (1 + F(39, 8)/16)/2 == F(167, 256)
-    assert 167**13 < 2**96
-    assert F(8, 13) - F(1, 2) - F(19, 8192) > F(1, 9)
+    # Compare the positive radicals and logarithms by exact arithmetic.
+    cutoff = 16*(2*F(163, 250)-1)
+    assert cutoff > 1 and (cutoff**2 - 1)**2 > 512
+    assert 250**47 > 2**29 * 163**47
+    cost = 4*F(65792-1, 2**32) + F(1, 2**9) + F(85, 2**79)
+    assert F(29, 47) - F(1, 2) - cost > F(23, 200) > F(1, 9)
     assert F(1, 2) < (1-F(1, 4))**2
 
     # For q=2, the field has order 16. Use the low bit as the projection.
@@ -143,6 +144,101 @@ def check_sharper_estimates():
     assert count == 1820
     assert 2 * (2 * 16**3)**2 * 16**2 // 2 == 2**17 * 2**17
     print("PASS  sharper constants and 1820 four-column ranks at q=2")
+
+
+def check_two_letter():
+    """Exact checks of Section 7.2, including a small model of the action."""
+    from math import comb
+    D, eta = F(1, 2**15), F(1, 2**18)
+    failure = F(2*sum(comb(64, j) for j in range(16)), 2**64)
+    assert failure + eta < D
+    assert F(1, 4) - 20*D > 0
+    for n in range(1, 21):
+        for t in range(n//2+1):
+            bad = sum(comb(n, j) for j in range(n+1) if min(j, n-j) < t)
+            assert bad == 2*sum(comb(n, j) for j in range(t))
+    for s in (1, 2, 8, 9, 16, 128):
+        q = 2**s
+        r = 4*q**3
+        B, k = q*r**3, q*r
+        d, S = B+k, B*k
+        m = S*S//q
+        assert d <= 2**7*q**10 and k == 4*q**4
+        assert S == 2**8*q**14 and 2*m == 2**17*q**27
+        # q/k + sqrt(2/k) <= 1/q^2, squaring the nonnegative difference.
+        slack = F(1, q*q) - F(q, k)
+        assert slack > 0 and slack**2 >= F(2, k)
+        assert q*(r*B)**2 == m
+        log_S, log_m = S.bit_length()-1, m.bit_length()-1
+        assert 2**log_S == S and 2**log_m == m
+        rate = F(64 + 16*log_m + 32*log_S, 64)
+        assert rate == F(2 + F(log_m, 2) + log_S, 2) == 1 + log_S - F(s, 4)
+        assert log_S - 1 - 2*D*(7+10*s+17) - rate == (F(1, 4)-20*D)*s - 2 - 48*D
+
+    # The actual q=2 coefficient space has r=32. Check argument translation
+    # on a binary basis, including the projection of the changed constant.
+    modulus = 0x25  # x^5 + x^2 + 1
+    assert all(remainder(modulus, divisor) for divisor in (3, 5, 7))
+
+    field = range(32)
+    products = [[multiply(a, b, modulus) for b in field] for a in field]
+
+    def evaluate(u, x):
+        a, b, c, d = u
+        return a ^ (products[x][b ^ products[x][c ^ products[x][d]]] & 1)
+
+    def shift(u, t):
+        _, b, c, d = u
+        return (evaluate(u, t), b ^ products[products[t][t]][d],
+                c ^ products[t][d], d)
+
+    basis = [(1, 0, 0, 0)] + [tuple((1 << bit) if pos == j else 0
+                                      for pos in range(4))
+                              for j in range(1, 4) for bit in range(5)]
+    for t, u in product(field, basis):
+        v = shift(u, t)
+        assert shift(v, t) == u
+        assert all(evaluate(v, x ^ t) == evaluate(u, x) for x in field)
+    columns = [sum(evaluate(u, x) << i for i, u in enumerate(basis)) for x in field]
+    for quartet in combinations(columns, 4):
+        span = {0}
+        for c in quartet:
+            span |= {a ^ c for a in span}
+        assert len(span) == 16
+
+    # A smaller translation-closed family: all binary functions on two points.
+    # Test transitivity, uniqueness and both decoders without computing the
+    # parameter tuple from a target record. No norm bound is assumed here.
+    def label(u, j):
+        a, b = divmod(j, 2)
+        return ((u >> a) & 1) ^ b
+
+    def shifted(u, delta):
+        return ((u & 1) << 1 | (u >> 1)) if delta else u
+
+    def maps(delta, w, c):
+        row = tuple(shifted(u, delta) ^ w for u in range(4))
+        col = tuple(2*(a ^ delta) + (b ^ c ^ ((w >> (a ^ delta)) & 1))
+                    for a, b in product(range(2), repeat=2))
+        assert len(set(row)) == len(set(col)) == 4
+        return row, col
+
+    E = set(record_set(4, 4, label))
+    actions = [(maps(t, w, c), maps(v, x, c))
+               for c, t, v, w, x in product(range(2), range(2), range(2),
+                                             range(4), range(4))]
+    assert len(actions) == len(E) == 128
+    for z in E:
+        u, j, i, v = z
+        targets = set()
+        for (U, J), (V, I) in actions:
+            zz = U[u], J[j], I[i], V[v]
+            targets.add(zz)
+            a, b = coordinates(0, z), coordinates(1, zz)
+            assert (I.index(b[0]), U[a[0]]) == (a[2], b[2])
+            assert (V.index(b[1]), J[a[1]]) == (a[3], b[3])
+        assert targets == E
+    print("PASS  two-letter parameters, binomial tail, field shifts and toy pair maps")
 
 
 def record_set(B, k, lookup):
@@ -329,6 +425,7 @@ if __name__ == "__main__":
     check_masks()
     check_bounds()
     check_sharper_estimates()
+    check_two_letter()
     check_auxiliaries()
     check_code()
     print("All checks passed.")

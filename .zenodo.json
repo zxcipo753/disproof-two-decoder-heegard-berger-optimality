@@ -2,7 +2,7 @@
   "title": "A counterexample to single-letter optimality in the two-decoder Heegard–Berger problem",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "version": "1.0.2",
+  "version": "1.1.0",
   "creators": [
     {
       "name": "Peng, Qian",
@@ -13,12 +13,13 @@
       "orcid": "0009-0008-3096-1669"
     }
   ],
-  "description": "For two decoders with different side information, the Heegard–Berger single-letter achievable rate can strictly exceed the operational rate. We give an explicit finite joint law with full support and Hamming losses on two functions of the source. At equal distortion budgets of 2⁻¹⁵, a deterministic fixed-length code achieves at most 96257/4096 bits per sample, while the closed single-letter region requires more than 579533/24576. The gap exceeds 1991/24576 bits per sample. A permutation matches complementary records across positions. A posterior entropy inequality and a fourth-moment bound control all single-letter auxiliary laws. A separate family with deterministic side information gives an additive gap of at least (log₂ q)/2 − 1 at vanishing expected loss as the finite alphabets grow. The prediction norm is sharp for a single posterior. Separating the diagonal terms in the fourth-moment calculation improves the gap for the finite examples to more than 1/9 bit per sample. In the coordinate construction, the number of columns needed for the specified norm bound has quadratic order in q. For powers of two, a projected random polynomial gives a source alphabet of size 2^17 q^17. The Lean 4 archive covers the six numbered results, including the 1991/24576 bound. Section 7 gives the additional analytic estimates.",
+  "description": "For two decoders, the Heegard–Berger single-letter rate can strictly exceed the operational rate. An explicit finite memoryless source with full joint support and Hamming losses on two functions of the source gives a gap above 0.115 bit per sample at equal distortions of 2⁻¹⁵. A fixed-length broadcast identifies pairs of complementary requests. A posterior entropy inequality and fourth moments bound the rate of every finite single-letter auxiliary law. For deterministic side information the gap at vanishing expected loss is unbounded as the alphabets grow. A second construction uses changes of coordinates to pair arbitrary records. On this full-support family at the same positive distortions, the one-letter rate exceeds both the normalized two-letter bound and the rate of a deterministic length-64 code by an unbounded amount. The coordinate transformations also give an exact norm formula for the one-letter rate of the deterministic variant at vanishing loss.",
   "keywords": [
     "rate-distortion theory",
     "Heegard-Berger problem",
     "decoder side information",
     "computation broadcast"
   ],
-  "language": "eng"
+  "language": "eng",
+  "publication_date": "2026-12-28"
 }
