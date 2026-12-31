@@ -2,7 +2,9 @@
   "title": "A counterexample to single-letter optimality in the two-decoder Heegard–Berger problem",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "version": "1.1.0",
+  "version": "1.1.1",
+  "access_right": "open",
+  "license": "cc-by-4.0",
   "creators": [
     {
       "name": "Peng, Qian",
@@ -13,7 +15,7 @@
       "orcid": "0009-0008-3096-1669"
     }
   ],
-  "description": "For two decoders, the Heegard–Berger single-letter rate can strictly exceed the operational rate. An explicit finite memoryless source with full joint support and Hamming losses on two functions of the source gives a gap above 0.115 bit per sample at equal distortions of 2⁻¹⁵. A fixed-length broadcast identifies pairs of complementary requests. A posterior entropy inequality and fourth moments bound the rate of every finite single-letter auxiliary law. For deterministic side information the gap at vanishing expected loss is unbounded as the alphabets grow. A second construction uses changes of coordinates to pair arbitrary records. On this full-support family at the same positive distortions, the one-letter rate exceeds both the normalized two-letter bound and the rate of a deterministic length-64 code by an unbounded amount. The coordinate transformations also give an exact norm formula for the one-letter rate of the deterministic variant at vanishing loss.",
+  "description": "For two decoders, the Heegard–Berger single-letter rate can strictly exceed the operational rate. An explicit finite memoryless source with full joint support and Hamming losses on two functions of the source gives a gap above 0.115 bit per sample at equal distortions of 2⁻¹⁵. A fixed-length broadcast identifies pairs of complementary requests. A posterior entropy inequality and fourth moments bound the rate of every finite single-letter auxiliary law. For deterministic side information the gap at vanishing expected loss is unbounded as the alphabets grow. A second construction uses changes of coordinates to pair arbitrary records. On this full-support family at the same positive distortions, the one-letter rate exceeds both the normalized two-letter bound and the rate of a deterministic length-64 code by an unbounded amount. The coordinate transformations also give an exact norm formula for the one-letter rate of the deterministic variant at vanishing loss. The accompanying Lean 4 archive proves all six numbered results, while Section 7 is proved analytically.",
   "keywords": [
     "rate-distortion theory",
     "Heegard-Berger problem",
@@ -21,5 +23,22 @@
     "computation broadcast"
   ],
   "language": "eng",
-  "publication_date": "2026-12-28"
+  "publication_date": "2026-12-28",
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25694133",
+      "relation": "isVersionOf",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25704045",
+      "relation": "isNewVersionOf",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/zxcipo753/disproof-two-decoder-heegard-berger-optimality",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    }
+  ]
 }

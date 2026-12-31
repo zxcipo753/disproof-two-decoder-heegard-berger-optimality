@@ -33,21 +33,24 @@ in the two-decoder Heegard--Berger problem}
 \maketitle
 
 \begin{abstract}
-For an explicit finite memoryless source with full joint support, the two-decoder
-Heegard--Berger single-letter rate exceeds the operational rate by more
-than $0.115$ bit per sample at equal distortions $2^{-15}$.
-The encoder observes only the source. Each decoder incurs Hamming loss
-on a different function of it. A broadcast permutation pairs positions
-so that each decoder can read its missing answer at the other position.
-A posterior entropy inequality turns a uniform bound on the operator
-norms of prediction matrices into a rate lower bound for all finite
-auxiliary laws. With deterministic side information the gap at vanishing
-loss is unbounded over finite alphabets.
-For a second family with full support at the same distortions, applying
-the formula to pairs of independent letters saves an unbounded number
-of bits per sample as the alphabets grow. A deterministic fixed-length
-code on $64$ samples also beats the one-letter rate by an unbounded
-amount on this family.
+Is the Heegard--Berger single-letter bound tight for two decoders with
+arbitrarily correlated side information? We give a counterexample in
+which each decoder seeks a different function of the source under
+Hamming loss. Observing only the source, the encoder broadcasts the
+index of a permutation that pairs samples with complementary demands.
+The same pairing lets each decoder recover a missing symbol from its
+own side information at the other position. To bound the single-letter
+rate from below, we relate the entropy of every posterior induced by
+the common description to the operator norms of prediction matrices.
+For an explicit finite memoryless source with full joint support, a
+sharper estimate shows that the single-letter rate exceeds the
+operational rate by more than $0.115$ bit per sample at distortion
+$2^{-15}$ at each decoder. With deterministic side
+information and vanishing distortion, the gap is unbounded over finite
+alphabets. On a second full-support family at distortion $2^{-15}$,
+both the bound applied to two independent letters and a deterministic
+length-$64$ code improve on the single-letter rate by an unbounded
+number of bits per sample.
 \end{abstract}
 
 \section{The two-decoder question}
@@ -56,30 +59,33 @@ An encoder sends one message to two receivers. Each knows something
 different about the source and wants a different reconstruction.
 Heegard and Berger~\cite{HB} proposed that both receivers recover a
 common description, followed by a refinement for each receiver.
-For two receivers the resulting single-letter rate is achievable.
-Can coding across samples beat the best choice of all three descriptions?
+Can a block code meet the same distortion constraints at a rate
+strictly below the single-letter infimum over all three descriptions?
 
-For degraded side information the formula is exact. When the first decoder
-must recover a function $\widetilde X$ of the source at vanishing loss,
+For degraded side information the formula is exact. Sgarro's lossless
+formula $\max_h H(X\given Y_h)$ (see~\cite[Proposition~7]{TCG})
+requires both receivers to recover the entire source and hence does
+not settle the case of two different function demands.
+When the first decoder must recover a function $\widetilde X$ of the
+source at vanishing loss,
 Timo, Oechtering and Wigger~\cite[Theorem~6]{TOW} proved optimality
 if $Y_2$ is less noisy than $Y_1$ conditional on $\widetilde X$ and
-$H(\widetilde X\given Y_1)\ge H(\widetilde X\given Y_2)$. For general joint laws,
-the question is already delicate when each receiver only needs a
-function of the source.
+$H(\widetilde X\given Y_1)\ge H(\widetilde X\given Y_2)$.
 
-Timo, Chan and Grant~\cite[Examples~2 and~3]{TCG} gave a counterexample to the
-multi-decoder upper bound of \cite[Theorem~2]{HB}. In their
-three-decoder example the proposed rate is zero although a positive
-rate is necessary. The two-decoder expression remains
-achievable~\cite[Remark~1(iv)]{TOW}.
+For three or more receivers the expression in~\cite[Theorem~2]{HB}
+can fail to be an upper bound~\cite[Remark~1(iv)]{TOW}.
+In the three-receiver example of Timo, Chan and
+Grant~\cite[Example~3]{TCG}, the proposed rate is zero although a
+positive rate is necessary. For two receivers the expression is
+achievable~\cite[Lemma~2]{TOW}, \cite[Example~2]{TCG}.
 
-We show that the two-decoder bound can err in the opposite direction.
-A fixed-length code uses strictly less rate than the infimum over the
-closed single-letter region at the same distortion budgets.
-The construction arranges complementary requests. Identifying a pair
-of positions can settle both requests at each position. To rule
-out a comparable saving on one letter, we have to control the
-distribution of requests \emph{after} the common description is known.
+We show that the two-decoder bound can strictly overestimate the
+required rate. Our fixed-length code meets both distortion budgets
+at a rate below the infimum over the closed single-letter region.
+The encoder pairs positions so that a single permutation serves
+both receivers. To rule out a comparable saving on one letter, we
+have to control the distribution of requests \emph{after} the common
+description is known.
 
 \subsection{Operational and single-letter regions}
 
@@ -157,23 +163,45 @@ $(1/4-20D)\log q-2-48D$, with $D=2^{-15}$ and $q$ a power of two.
 
 \subsection{Where the gain occurs}
 
+Consider the binary lookup of Section~\ref{sec:witness} with
+deterministic side information and vanishing distortion. With a
+constant common description, using the two demands as refinements
+costs $24$ bits per sample. A permutation code achieves $23.5$ bits
+per sample. Could a better choice of the common description save the
+same half bit? Even after optimizing all three descriptions, the
+single-letter rate is at least $23+\log(3/2)\approx 23.585$ bits per
+sample.
+
 Suppose a decoder knows $u$ and needs $i$ at one position, and knows
 $i$ and needs $u$ at another. Once told that the positions form a pair,
 it can fill both requests. We arrange for the \emph{same} pairing to
-serve the second decoder. The cost of specifying many pairs depends on
-the number $m$ of admissible records. If there are $S$ possible question
-pairs and $S$ possible answer pairs, a balanced equality test with $q$
-labels cuts the record count from $S^2$ to $S^2/q$. Specifying a matching
-then costs about $\tfrac12\log m=\log S-\tfrac12\log q$ bits per sample.
+serve the second decoder. At each position the two observed symbols
+are the questions and the two requested symbols are the answers.
+A record is admissible if the label of the question pair agrees
+with that of the answer pair. Separate predictions must pass this
+test twice, once at each position. If each decoder copies its own
+observation from the other position, the answer pair at one position
+is the question pair at the other. Both tests then compare the same
+two labels.
 
-For a fixed common description, try predicting each answer from its
-own question. Put a one at each pair of questions for which the two
-predictions satisfy the equality. If the largest operator norm $\rho$
-of these matrices is below $\sqrt{S/q}$, even optimally chosen
-refinements cannot match the pairing rate at vanishing loss.
-The square roots of the posterior question probabilities supply the
-two unit vectors in this norm test. This is why a count of successful
-predictions under the original uniform law would miss the difficulty.
+With $S$ possible question pairs and $S$ possible answer pairs, a
+balanced test with $q$ labels leaves $m=S^2/q$ admissible records.
+The encoder searches the block for complementary positions and
+specifies the pairing at an asymptotic cost of
+$\tfrac12\log m=\log S-\tfrac12\log q$ bits per sample. In the binary
+example $S=2^{24}$ and $m=2^{47}$, which accounts for the half bit.
+
+For a given common description, each decoder can predict its answer
+from its own question. The two prediction rules define a matrix with
+a one at each question pair for which the answers pass the test and
+a zero elsewhere. Counting the ones would give equal weight to all
+questions, even though their posterior probabilities can differ widely.
+The entropy calculation weights each question by the square root of
+its posterior probability. These weights form two unit vectors, so
+the largest operator norm $\rho$ of the prediction matrices bounds
+the resulting bilinear form. If $\rho<\sqrt{S/q}$, no choice of
+refinements can bring the single-letter rate down to the pairing
+rate at vanishing loss.
 
 For independent source components with side information degraded
 in opposite orders,
@@ -183,35 +211,17 @@ maximum over the two total common costs already captures the gain.
 Our lower bound applies even with this maximum replaced by the
 arithmetic mean.
 
-With deterministic sides and vanishing loss, the problem has the
-form of two-user computation broadcast. Sun and Jafar~\cite[Theorem~4]{SJ}
-showed that an entropy converse can be loose for nonlinear demands.
-For comparison, consider the independent-set expression
-in~\cite[Corollary~1]{MKS}, converted to bits. For deterministic sides,
-its dataset model can represent our source by adjoining $Y_1(X)$ and
-$Y_2(X)$ as two coordinates of $X$ and embedding each alphabet in
-a sufficiently large finite field. This preserves all probabilities
-on the support. Two source letters conflict if some decoder sees the
-same side symbol and needs different answers. A random independent
-set containing the source letter can serve as $W$ with both refinements
-constant.
-Section~\ref{sec:discussion} explains why, for deterministic sides,
-one can in fact absorb the refinements into a common description.
-Our proof prices both refinements directly, which also gives a bound
-at positive distortion.
+With deterministic side information and vanishing loss, our problem
+is an instance of two-user computation broadcast. Sun and
+Jafar~\cite[Theorem~4]{SJ} showed that an entropy converse can be
+loose for nonlinear demands. Here we bound the cost of both refinements
+directly, which also gives a separation at positive distortion.
+Section~\ref{sec:discussion} relates the single-letter optimization
+to the independent-set formulation of~\cite{MKS} and the prediction
+norm to a relaxation for repeated games~\cite{Amb}.
 
-There is a related norm in the study of repeated games. With independent
-uniform questions, the scalar relaxation $\mathrm{val}^{++}$ of
-Ambainis~\cite[Section~3.1]{Amb} equals $\rho/\sqrt S$ for our predicate.
-At most one answer per question has positive weight, which selects
-the tables. If the two mean squares are $a$ and $b$, the normalization
-is $(a+b)/2=1$. The bilinear objective is at most
-$\rho\sqrt{Ba}\sqrt{kb}/S\le\rho/\sqrt S$.
-Scaled nonnegative singular vectors attain equality at $a=b=1$.
-We use no repetition theorem.
-
-The examples leave the general rate--distortion function undetermined.
-In particular, a binary lookup here still has a large source alphabet.
+In our binary example the lookup has two labels and the source
+alphabet has $2^{48}$ letters.
 Mergen~\cite{Mer} considers a fair bit sent through conditionally
 independent binary erasure and binary symmetric channels with parameters
 $0.45$ and $0.11$, respectively. Both receivers want the bit itself.
@@ -233,7 +243,7 @@ Let $\U$ and $\J$ be disjoint sets of sizes $B$ and $k$. Write $S=Bk$
 and let $q\ge 2$ be an integer.
 A map $L:\U\times\J\to[q]$, where $[q]=\{1,\ldots,q\}$, is
 \emph{balanced} if, for every $j$, each label occurs $B/q$ times as
-$u$ varies. For $q=2$ we use labels $0,1$. Let $Z=(U,J,I,V)$ be
+$u$ varies. Assume henceforth that $L$ is balanced. For $q=2$ we use labels $0,1$. Let $Z=(U,J,I,V)$ be
 uniform on the record set
 \begin{equation}\label{eq:records}
  E=\{(u,j,i,v)\in\U\times\J\times\J\times\U:
@@ -270,6 +280,15 @@ otherwise. Since the side information is a function of $X$,
  H(X\given Y_h)=H(Z\given T)-H(Q_h\given T)
              =\log m-\tfrac12\log S,\qquad h=1,2.
 \end{equation}
+
+Since $Y_1$ is a function of $X$, $W=Y_1$ is an admissible test
+variable for the conditional less-noisy order in~\cite[Theorem~6]{TOW}
+with $\widetilde X=A_1$. Conditional on $T=0$, $U$ is uniform and
+independent of $(I,J)$, so this choice reverses the required inequality,
+\[
+ I(W;Y_1\given A_1)-I(W;Y_2\given A_1)
+ =H(Y_1\given A_1,Y_2)\ge\tfrac12\log B>0.
+\]
 
 \section{Communicating the pairing}\label{sec:code}
 
@@ -310,19 +329,26 @@ For every $n$ there is a deterministic code with
 Consequently $\op(0,0)\le\tfrac12\log m=\log S-\tfrac12\log q$.
 \end{proposition}
 \begin{proof}
-Fix one covering list from Lemma~\ref{lem:cover} for each length,
-with repetitions allowed. All tie breaking is fixed in advance.
-If $n_0,n_1$ count the tags, take the first $\ell=\min(n_0,n_1)$
-positions of each tag in chronological order. Write $z,z'$ for the
-respective words and $N_a,N'_a$ for their counts of record $a$.
+If the two tag classes contained the same multiset of records,
+Lemma~\ref{lem:cover} would pair them exactly. After setting aside
+the surplus positions of the more frequent tag, the encoder can make
+the types agree with $o(n)$ edits on average for fixed $m$. The
+decoders need only the permutation index, and each edit can affect
+at most the two positions of its pair.
 
-Replace excess letters in $z'$ by deficient ones until the type agrees
-with that of $z$. This changes exactly
+The encoder and decoders agree in advance on a covering list for
+each length, with repetitions allowed, and on all tie breaking.
+If the tag counts are $n_0,n_1$, the first $\ell=\min(n_0,n_1)$
+positions of each tag, in chronological order, give two words $z,z'$.
+Let $N_a,N'_a$ be the respective counts of record $a$.
+Each replacement of an excess record in $z'$ by a deficient one
+reduces the sum of the absolute count differences by two. The types
+therefore agree after exactly
 \[
  r=\tfrac12\sum_{a\in E}|N_a-N'_a|
 \]
-positions. Select a permutation from the list matching $z$ to the
-edited word. The encoder sends only its index, padded to $b$ bits.
+replacements. The encoder selects a listed permutation matching $z$
+to the edited word and sends its index padded to $b$ bits.
 Each decoder knows both ordered position lists and $\ell$ from its own
 tags. In every pair it copies its own side symbol $Q_h$ from each
 position to the other as the reconstruction there. At unused positions
@@ -372,26 +398,34 @@ Fix a tag and any law $p$ on $E$. With entropies evaluated under $p$,
 \end{equation}
 \end{lemma}
 \begin{proof}
-Evaluate $q_h,a_h$ at a record $z$, and put
+We express the left side of~\eqref{eq:post} as an expected log
+ratio. At a record $z$ with questions $q_h$ and answers $a_h$,
+the term $H(Z)$ supplies the denominator $p_z$. In the numerator,
+each subtracted conditional entropy contributes the probability of
+drawing $a_h$ from the answer law given $q_h$. The coefficient
+$1/2$ on each marginal entropy gives a square root of the question
+probability. The numerator is therefore
 \[
  b_z=\sqrt{p_{Q_1}(q_1)p_{Q_2}(q_2)}\,
  p_{A_1\mid Q_1}(a_1\mid q_1)\,p_{A_2\mid Q_2}(a_2\mid q_2).
 \]
-At null questions use any distribution on answers of the appropriate
-type. For $p_z>0$ we have $b_z>0$. Writing $F(p)$ for the left side of
-\eqref{eq:post}, expansion followed by Jensen's inequality gives
+At a question of probability zero the conditional law may be any
+distribution on answers of the appropriate type. Whenever $p_z>0$,
+all factors in $b_z$ are positive. Writing $F(p)$ for the left side
+of~\eqref{eq:post}, we obtain by Jensen's inequality
 \[
  F(p)=\sum_{z:p_z>0}p_z\log(b_z/p_z)
  \le\log\sum_{z:p_z>0} b_z\le\log\sum_{z\in E} b_z .
 \]
 
-To evaluate the sum, draw a prediction for every question of each
-decoder according to its conditional answer law, independently across
-questions and decoders. At fixed questions the chance of a prescribed
-pair of answers is exactly the product of the two conditional
-probabilities above. For each question pair the sampled answers specify
-one candidate record, which contributes exactly when the equality
-holds. Hence, with $x_{q_1}=\sqrt{p_{Q_1}(q_1)}$ and
+The sum has a direct interpretation in terms of two random prediction
+tables. Each entry is drawn from the conditional answer law for its
+question, independently across questions and decoders. For a given
+question pair the product of the two conditional probabilities in
+$b_z$ is the probability that the tables select the two answers in
+$z$. The selected answers specify
+one candidate record, which belongs to $E$ exactly when the lookup
+labels agree. Hence, with $x_{q_1}=\sqrt{p_{Q_1}(q_1)}$ and
 $y_{q_2}=\sqrt{p_{Q_2}(q_2)}$,
 \[
  \sum_{z\in E} b_z=\E[x^\top M_t y]\le \rho,
@@ -410,9 +444,16 @@ Section~\ref{sec:records} satisfies
 \end{equation}
 \end{proposition}
 \begin{proof}
-Write $e_h=\Pr\{\widehat A_h\ne A_h\}$. Given $(W,R_h,Y_h)$, compare
-the law of $A_h$ with the probability distribution on the entire
-reproduction alphabet given by
+For exact recovery, refinement $R_h$ must resolve all the uncertainty
+about $A_h$ left by $(W,Y_h)$. Allowing errors can reduce this cost
+by at most $K$ bits per error plus a normalization term $c_K$ per
+sample. For fixed $K$ this linear bound in the distortions passes
+to the closure.
+
+Let $e_h=\Pr\{\widehat A_h\ne A_h\}$. Conditional on $(W,R_h,Y_h)$,
+we compare the law of $A_h$ with a distribution that assigns each
+alternative to $\widehat A_h$ a mass $2^{-K}$ times that of $\widehat A_h$.
+On the full reproduction alphabet this distribution is
 \[
  a\longmapsto \frac{2^{-K\ind\{a\ne\widehat A_h\}}}{1+(d-1)2^{-K}} .
 \]
@@ -423,9 +464,8 @@ $H(A_h\given W,R_h,Y_h)\le K e_h+c_K$. As $A_h$ is a function of $X$,
      \ge H(A_h\given W,Y_h)-K e_h-c_K .
 \end{equation}
 
-Apply Lemma~\ref{lem:post} to each posterior given $(W,T)=(w,t)$ of
-positive probability and average. The result is $\Delta\le\log\rho$,
-where
+Averaging Lemma~\ref{lem:post} over the posteriors given
+$(W,T)=(w,t)$ of positive probability gives $\Delta\le\log\rho$, where
 \[
  \Delta=H(Z\given W,T)-\tfrac12\sum_{h=1}^2 H(Q_h\given W,T)
             -\sum_{h=1}^2 H(A_h\given W,T,Q_h).
@@ -440,9 +480,9 @@ Using \eqref{eq:prior} and \eqref{eq:private} now yields
  &\ge \tfrac12(C_1+C_2)+\sum_{h=1}^2 H(A_h\given W,Y_h)-2c_K\\
  &=\log m-\tfrac12\log S-\Delta-2c_K .
 \end{align*}
-We used the same weights $(1/2,1/2)$ for both tags. In particular
-we never moved the maximum inside an average over tags. For fixed $K$ the half-space
-\eqref{eq:half} is closed, convex and upward closed. It therefore
+The weights $(1/2,1/2)$ are the same for both tags, so the maximum
+over receivers remains outside the average over tags. For fixed $K$
+the half-space~\eqref{eq:half} is closed, convex and upward closed. It therefore
 contains the entire region, including its limit points.
 \end{proof}
 
@@ -453,30 +493,32 @@ rate upper bound in Proposition~\ref{prop:code} gives
  \ge \tfrac12\log(m/S)-\log\rho
  =\log\frac{\sqrt{S/q}}{\rho}.
 \end{equation}
-This explains the target for the lookup function. We need every
-one-letter prediction matrix to have norm smaller than $\sqrt{S/q}$.
+Thus the pairing code improves on the single-letter bound whenever
+every prediction matrix has norm smaller than $\sqrt{S/q}$.
 
 \section{A finite witness}\label{sec:witness}
 
 \subsection{A binary lookup with small prediction norms}
 
-We choose $k=256$, $B=2^{16}$ and $q=2$. To control an arbitrary rule
-$f(u)$ we will bound a maximum over $k$ candidate answers. A fourth
-moment suffices, so we can generate the $256$ signs needed in each row
-from just sixteen bits.
+Balance alone does not suffice. Suppose $L(u,j)=\lambda(u)$, with
+each label assigned to $B/q$ rows. For the constant prediction
+$g(j)=v$, the matrix in~\eqref{eq:matrix} has $B/q$ complete rows
+of ones and zeros elsewhere, whatever the choice of $f$. Its norm
+is exactly $\sqrt{S/q}$.
 
-Identify $\J$ with $F=\F_{256}$ and $\U$ with $\F_2^{16}$. Use the
-polynomial basis of $F$ modulo $t^8+t^4+t^3+t^2+1$. For concreteness,
-encoding coefficients as bits with the constant term least significant,
-the remainders on division by the monic polynomials with constant
-term one, in increasing integer order within degrees $1$ through $4$,
-are respectively
-\[
- (1),\quad (2,2),\quad (2,2,5,2),\quad (13,11,12,8,10,2,2,10).
-\]
-This verifies irreducibility, since any proper factorization has a
-factor of degree at most four. Concatenate two field elements in binary
-coordinates, with the first in the high byte, and set
+The difficulty is that the first decoder can choose $i=f(u)$ after
+seeing the entire row. For binary labels the equality indicator is
+one half plus one half the product of two signs. For a unit input
+vector and fixed $g$, each candidate $i$ thus gives a signed sum
+over the columns. A uniform fourth-moment bound gives an $L^2$
+bound of order $k^{1/4}$ on the largest absolute sum, compared with
+the $\sqrt k$ bound on the sum of the unsigned coefficients.
+For $k=256$, $B=2^{16}$ and $q=2$, we can generate all $256$ signs
+in a row from sixteen bits.
+
+We identify $\J$ with $F=\F_{256}$ and $\U$ with $\F_2^{16}$.
+In binary coordinates a pair of field elements gives a mask of
+sixteen bits, with the first element in the high byte. Our lookup is
 \begin{equation}\label{eq:mask}
  h_j=(j,j^3+1),\qquad L(u,j)=\langle u,h_j\rangle_{\F_2}.
 \end{equation}
@@ -534,6 +576,17 @@ $\|My\|_2\le\tfrac12\sqrt B(\sqrt k+(3k)^{1/4})$.
 Finally $(3/k)^{1/4}<1/3$ since $243<256$.
 \end{proof}
 
+\emph{Choice of coordinates.}
+The proof works in any additive binary coordinates on $F^2$.
+For the explicit table we use the polynomial basis of $F$ modulo
+$t^8+t^4+t^3+t^2+1$, encoding the constant coefficient as the least
+significant bit. To verify irreducibility it suffices to test monic
+divisors with constant term one and degree at most four. In increasing
+integer order within degrees $1$ through $4$, the remainders are
+\[
+ (1),\quad (2,2),\quad (2,2,5,2),\quad (13,11,12,8,10,2,2,10).
+\]
+
 \subsection{A positive distortion budget}\label{sec:budget}
 
 For this lookup $S=2^{24}$, $m=2^{47}$, and $X$ has $2^{48}$
@@ -547,8 +600,9 @@ Lemma~\ref{lem:norm}, for every finite $K\ge0$,
 Setting $D_1=D_2=0$ and letting $K\to\infty$ gives
 $\HB(0,0)\ge23+\log(3/2)$.
 
-Take $K=32$. As $d=65792<2^{17}$ and $\log(1+x)\le2x$ for $x\ge0$,
-we have $2c_{32}\le4(d-1)2^{-32}<2^{-13}$. Also
+At positive distortion we use $K=32$. Since $d=65792<2^{17}$ and
+$\log(1+x)\le2x$ for $x\ge0$, we have
+$2c_{32}\le4(d-1)2^{-32}<2^{-13}$. Also
 $(3/2)^{12}>2^7$. For $D=2^{-15}$ it follows that
 \begin{equation}\label{eq:rational}
  \HB(D,D)>23+\frac7{12}-2^{-13}-2^{-9}
@@ -565,27 +619,48 @@ $94\cdot2^{78}+1\le2^{85}$, Proposition~\ref{prop:code} gives
  <\frac{47}{2}+2^{-12}=\frac{96257}{4096},\qquad
  D_{h,n}<2^{-16}+2^{-39}.
 \end{equation}
-A fixed code with this slack is essential here. For a fixed positive
-replacement probability, the chance of a replacement somewhere in
-the block would approach one if we sent $n$ to infinity first.
+The distortion in~\eqref{eq:finite} lies strictly below the budget
+$2^{-15}$. We use this slack to perturb the side information while
+holding the code fixed.
 
 \subsection{Full support}\label{sec:noisy}
 
-Keep $\mathcal X=\{0,1\}\times E$. Take the side alphabets to be the
-ranges of the two original functions $Y_h(X)$, namely
+A replacement of even one tag can change the pairing throughout the
+block. We therefore fix the code of length $n=2^{79}$ before choosing
+the replacement probability. With any fixed positive probability of
+replacement per sample, the chance of at least one replacement would
+tend to one as $n$ grows.
+
+The source alphabet remains $\mathcal X=\{0,1\}\times E$, and the
+side-information alphabets are the ranges of the two functions $Y_h(X)$,
 \[
  \mathcal Y_1=(\{0\}\times\U)\cup(\{1\}\times\J),\qquad
  \mathcal Y_2=(\{0\}\times\J)\cup(\{1\}\times\U).
 \]
-Independently for each decoder and each sample, replace the entire
-side symbol, including its tag, with probability $\eta=2^{-100}$ by
-an independent uniform draw from $\mathcal Y_h$. Write $\widetilde Y_h$
-for the result. The encoder observes no replacement information.
+Independently for each decoder and sample, the channel replaces the
+entire side symbol $Y_h$, including its tag, with probability
+$\eta=2^{-100}$ by an independent uniform draw from $\mathcal Y_h$.
+Otherwise the channel passes $Y_h$ unchanged. We denote its output
+by $\widetilde Y_h$. The encoder observes only $X^n$.
 Every triple in the product alphabet has probability at least
 $\eta^2/(2md^2)>0$.
 
-Any auxiliary kernel given $X$ for the noisy model can be used in
-the original model. Under this coupling,
+The encoder is unchanged. Decoder $h$ applies the copy rule using
+its observed tags, with a fixed output if the index is invalid for
+the resulting list. Its output agrees with the original one whenever
+there is no replacement in its own block. By the union bound, even
+charging loss one on the entire block otherwise gives expected
+average distortion less than
+\[
+ 2^{-16}+2^{-39}+n\eta=2^{-16}+2^{-39}+2^{-21}<2^{-15}.
+\]
+Repeating the fixed code on independent blocks preserves its rate and
+expected distortions. A final incomplete block can be left uncoded at
+vanishing cost in average loss.
+
+For the single-letter lower bound, any auxiliary kernel given $X$
+in the noisy model is also available in the original model. Under
+this coupling,
 \begin{align*}
  I(X;W\given Y_h)&\le I(X;W\given\widetilde Y_h),\\
  I(X;R_h\given W,Y_h)&\le I(X;R_h\given W,\widetilde Y_h).
@@ -597,32 +672,23 @@ the decoder could simulate the degradation and apply the noisy rule.
 Minimizing conditional expected loss at each observation gives a
 deterministic rule at least as good. Thus the noisy single-letter
 region is contained in the original one, also after closure.
-The bound \eqref{eq:rational} carries over.
-
-Use the same encoder and apply the copy rule to the observed tags,
-with a fixed output if the index is invalid for the resulting list.
-Decoder $h$ agrees with its original output whenever its own block
-has no replacements. Even charging loss one on the entire block
-otherwise, its expected average distortion is less than
-\[
- 2^{-16}+2^{-39}+n\eta=2^{-16}+2^{-39}+2^{-21}<2^{-15}.
-\]
-Repeating the fixed code on independent blocks preserves its rate and
-expected distortions. A final incomplete block can be left uncoded at
-vanishing cost in average loss. This proves \eqref{eq:rates} in both
-models. Subtraction gives the claimed strict gap since
+Consequently~\eqref{eq:rational} carries over to the noisy model,
+proving~\eqref{eq:rates} in both models. Subtraction gives the
+claimed strict gap since
 $579533-6\cdot96257=1991$.
 
 \section{An unbounded gap at vanishing loss}\label{sec:family}
 
-The binary lookup used a short seed. To increase the
-gap we instead let the seed contain an independent label at every
-index. Fix an integer $q\ge2$, take $k\ge3q^4$ and set
+The sixteen-bit seed in Lemma~\ref{lem:norm} gave the required
+fourth moments without generating $256$ independent signs. To
+obtain a gap that grows with the number of labels, we first allow
+an independent label at every coordinate. For any integer $q\ge2$
+and $k\ge3q^4$, we use the coordinate lookup
 \[
  \J=[k],\qquad \U=[q]^k,\qquad B=q^k,\qquad L(u,j)=u_j .
 \]
-This lookup is balanced. Use the original deterministic sides of
-Section~\ref{sec:records}.
+This lookup is balanced. The side information is again given by
+the deterministic functions of Section~\ref{sec:records}.
 
 Fix $g$, a nonnegative unit vector $y$ and an index $i$. For uniform
 $u$ the random variables $\xi_j=\ind\{u_j=g(j)_i\}-1/q$ are
@@ -652,54 +718,94 @@ from \eqref{eq:target}. We take the block length to infinity for
 each fixed finite alphabet before increasing $q$. This completes
 the proof of Theorem~\ref{thm:main}.
 
-\section{What the prediction norm measures}\label{sec:discussion}
+\section{Prediction norms and short blocks}\label{sec:discussion}
 
-\paragraph{A common description for deterministic sides.}
+How closely does the prediction norm determine the single-letter
+rate? How much of the coding gain survives without a long search
+for identical records? We first examine equality in the posterior
+bound and sharpen the norm estimates. Section~\ref{sec:two} gives
+a family for which the norm determines the single-letter rate
+exactly with deterministic side information at zero distortion.
+After a perturbation to full support, two independent letters
+already give an unbounded gain in the information bound. A separate
+fixed-length construction achieves an unbounded gain with just
+$64$ samples.
+
+\paragraph{A common description for deterministic side information.}
 Suppose $Y_h$ is a function of $X$ for each $h$. In~\eqref{eq:region}
 we can make both refinements constant, even at positive distortion.
-Given $(W,X)$, draw two independent random tables $F_h$.
-Draw the entries independently within each table. At $Y_h$ use the
-original conditional law of $\widehat A_h$ given $(W,X)$. At every
-other $y$ use its law given $(W,Y_h=y)$, with arbitrary choices
-at null events.
+The idea is to include in the common description a table $F_h$ of
+reconstructions for every possible observation at decoder $h$.
+Only the entry at $Y_h$ needs to depend on $X$ once $W$ is given.
 
-After averaging over $X$ at fixed $(W,Y_h)$, even the selected entry
-has its prescribed marginal given $W$ and its row index. The resulting
-product law of the whole table depends only on $W$. Thus
-$F_h$ and $Y_h$ are conditionally independent given $W$. Only the entry at $Y_h$ conveys information about $X$ once
-$(W,Y_h)$ is known. Hence
+Conditional on $(W,X)$, all entries of the two tables are drawn
+independently. The entry $F_h(Y_h)$ has the original conditional
+law of $\widehat A_h$ given $(W,X)$. Each other entry $F_h(y)$ has
+the law of $\widehat A_h$ given $(W,Y_h=y)$, with arbitrary choices
+at null events. After averaging over $X$ at fixed $(W,Y_h)$, the
+same formula holds for the selected entry as well. Thus the product
+law of $F_h$ given $(W,Y_h)$ depends only on $W$. Since $Y_h$ is a
+function of $X$ and only the selected entry carries information
+about $X$ given $(W,Y_h)$, we obtain
 \[
  I(X;F_h\given W)=I(X;F_h\given W,Y_h)
   =I(X;\widehat A_h\given W,Y_h)\le P_h .
 \]
-For either receiver $j$, determinism of $Y_j$ and conditional
-independence of the tables give
+For either receiver $j$, determinism of $Y_j$ and independence of
+the tables given $(W,X)$ give
 \[
  I(X;F_1,F_2\given W,Y_j)\le I(X;F_1,F_2\given W)
  \le \sum_h I(X;F_h\given W).
 \]
-Thus $(W,F_1,F_2)$ as common description preserves the losses at no
-increase in total cost. One may even discard $W$ after constructing
-the tables. The alphabet of table pairs is fixed, so compactness and
-continuity cover the closure. At zero function loss the supported
-letters for each table pair form an independent set in the conflict
-graph. Replacing the pair by this set can only reduce the costs.
-Together with the construction in the introduction this identifies
-$\HB(0,0)$ with the independent-set minimum in
-\cite[Corollary~1]{MKS} for deterministic sides.
+Thus the common description $(W,F_1,F_2)$ preserves both losses
+without increasing the total cost. Decoder $h$ reads $F_h(Y_h)$,
+so we may discard $W$ by data processing. The alphabet of table pairs
+is fixed, and compactness and continuity extend the conclusion to
+the closure.
+
+At zero function loss, two source letters conflict if some decoder
+observes the same side symbol but needs different answers. The
+conditional support of $X$ given a table pair is then an independent
+set in the conflict graph. Replacing the pair by this set can only
+decrease the common costs. Conversely, a random independent set
+containing the source letter serves as $W$ with constant refinements,
+since each observed side symbol determines a unique answer within
+the set. This identifies $\HB(0,0)$ with the independent-set minimum
+in~\cite[Corollary~1]{MKS}, expressed in bits. The dataset model
+there represents our source by adjoining $Y_1(X)$ and $Y_2(X)$ as
+coordinates of $X$ and embedding each alphabet in a sufficiently
+large finite field, preserving all probabilities on the support.
+Malak et al.\ exhibit a strict multiletter gain over this
+independent-set bound for three users in~\cite[Example~2]{MKS};
+our construction yields a separation for two receivers and extends
+it to positive distortion with full joint support.
 
 \paragraph{Sharpness at a posterior.}
 The bound in Lemma~\ref{lem:post} is sharp over individual posteriors.
 Fix a maximizing matrix $M_t$ for the given tag and nonnegative unit
 singular vectors $x,y$ with $M_t y=\rho x$ and $M_t^\top x=\rho y$.
 Such vectors exist by maximizing the bilinear form and taking absolute
-values. Give each compatible question pair $(a,b)$ mass $x_a y_b/\rho$
-on the record selected by the two tables. The marginals are $x_a^2$
-and $y_b^2$, so the masses sum to one. The answers are deterministic
+values. For each compatible question pair $(a,b)$ we assign mass
+$x_a y_b/\rho$ to the record selected by the two tables. The singular
+vector equations give marginals $x_a^2$ and $y_b^2$, so the masses
+sum to one. The answers are deterministic
 given their own questions, and $b_z/p_z=\rho$ on the support in the
 proof of Lemma~\ref{lem:post}. This gives equality. Attainment of the
 rate bound would require posteriors that also average to the prescribed
-prior.
+prior. The two common costs must also agree, since the converse
+replaced their maximum by their arithmetic mean.
+
+\paragraph{Normalization for uniform questions.}
+For independent uniform questions, the scalar relaxation
+$\mathrm{val}^{++}$ of Ambainis~\cite[Section~3.1]{Amb} equals
+$\rho/\sqrt S$ for our predicate. At most one answer per question
+has positive weight, which selects the prediction tables. If the
+mean squares of the two weight vectors are $a$ and $b$, the
+normalization is $(a+b)/2=1$. Their Euclidean norms are $\sqrt{Ba}$
+and $\sqrt{kb}$, so the bilinear objective is at most
+$\rho\sqrt{Ba}\sqrt{kb}/S\le\rho/\sqrt S$.
+Scaled nonnegative singular vectors attain equality at $a=b=1$.
+We use no repetition theorem.
 
 \paragraph{Two complementary positions.}
 One can see the effect of pairing directly in the prediction
@@ -720,8 +826,9 @@ For the deterministic binary lookup at vanishing loss,
  23\le\op(0,0)\le 23.5,\qquad
  23+\log(3/2)\le\HB(0,0)\le24 .
 \]
-For the operational lower bound, a receiver with both sides and the message
-$M$ can run both decoders. Given both sides, the two true demands
+For the operational lower bound, a decoder with access to both
+side-information sequences and the message $M$ can run both decoding
+rules. At each position the two true demands and the two side symbols
 determine $X$. By the chain rule and the same conditional entropy
 estimate used in \eqref{eq:private},
 \[
@@ -738,12 +845,14 @@ $H(A_1\given Y_1)+H(A_2\given Y_2)=\log S=24$.
 
 \subsection{A sharper estimate from the same fourth moments}\label{sec:sharper}
 
-In both constructions the diagonal terms of $Z_i^2$ have a simple
-bound. Keeping them out of the maximum estimate improves the constants.
-Write $Z_i=\sum_j y_j\xi_{ij}$, where $\xi_{ij}$ is
-$(-1)^{L(g(j),i)}\epsilon_j(u)$ in Section~\ref{sec:witness} or the centered indicator of
-Section~\ref{sec:family}. Put $v=\E\xi_{ij}^2$, respectively $1$ or
-$(q-1)/q^2$. For a unit vector $y$,
+In~\eqref{eq:max} we bounded the maximum over $i$ by summing fourth
+moments. The diagonal terms in $Z_i^2$ already admit a bound uniform
+in $i$, so only the cross terms need this estimate.
+In the notation $Z_i=\sum_j y_j\xi_{ij}$, the variable $\xi_{ij}$
+is $(-1)^{L(g(j),i)}\epsilon_j(u)$ in Section~\ref{sec:witness} and
+the centered indicator in Section~\ref{sec:family}. Its second
+moment $v=\E\xi_{ij}^2$ is $1$ and $(q-1)/q^2$, respectively.
+For a unit vector $y$,
 \[
  Z_i^2=\sum_j y_j^2\xi_{ij}^2+C_i,\qquad
  C_i=2\sum_{j<l} y_j y_l\xi_{ij}\xi_{il}.
@@ -761,11 +870,11 @@ now gives
  \frac12\left(1+\frac{\sqrt{1+\sqrt{512}}}{16}\right)
  <\frac{163}{250}.
 \]
-For the strict inequality, $((608/125)^2-1)^2>512$. Since
-$250^{47}>2^{29}163^{47}$, we have $\log(250/163)>29/47$.
-Keep the overhead $85/2^{79}$ in~\eqref{eq:finite} and
-$2c_{32}\le4(d-1)2^{-32}$ in~\eqref{eq:penalty}. In both models,
-at $D=2^{-15}$ this gives
+The last step follows from $((608/125)^2-1)^2>512$. Moreover,
+$250^{47}>2^{29}163^{47}$ implies $\log(250/163)>29/47$.
+With the overhead $85/2^{79}$ from~\eqref{eq:finite} and the estimate
+$2c_{32}\le4(d-1)2^{-32}$ in~\eqref{eq:penalty}, we obtain for
+both models at $D=2^{-15}$
 \[
  \HB(D,D)-\op(D,D)>
  \frac{29}{47}-\frac12-\frac{4(d-1)}{2^{32}}-2^{-9}
@@ -782,25 +891,27 @@ $1/4+1/\sqrt2<1$. If $k/q^2\to\infty$, substituting in
 \eqref{eq:target} reduces the one-bit loss in Section~\ref{sec:family} to
 $\log(1+\sqrt{q^2/k+\sqrt2\,q/\sqrt k})=o(1)$.
 
-The quadratic order is necessary for this norm target for $q>4$.
-Fix a column $j$ and choose $g(j)$ containing $\min(k,q)$ distinct
-labels. Whenever $u_j$ occurs in $g(j)$, choose $f(u)$ to point to
-one such occurrence. Testing on the $j$th coordinate vector gives
+For $q>4$ the coordinate lookup requires quadratically many columns
+to meet this norm target. Fix a column $j$ and choose $g(j)$ containing
+$\min(k,q)$ distinct labels. Whenever $u_j$ occurs in $g(j)$, the
+rule $f(u)$ can point to one such occurrence. Testing on the $j$th
+coordinate vector gives
 $\rho^2\ge B\min(k,q)/q$. Thus $\rho^2\le4Bk/q^2$ rules out $k<q$
 and forces $k\ge q^2/4$.
 
-For a general lookup the centered indicator is
-$\ind\{L(u,j)=L(g(j),i)\}-1/q$. The upper bound uses only uniformity
-and four-wise independence of the labels in a uniformly chosen row.
-For $q=2^s$ with $s\ge1$, take $k=4q^2$ and identify the columns
-with $\F_k$. Fix a surjective binary linear map
-$\pi:\F_k\to\F_2^s$. Draw a row $u=(a_0,a_1,a_2,a_3)$ uniformly
-from $\F_2^s\times\F_k^3$ and use the label
+We can also reduce the number of rows. For a general lookup the
+centered indicator is $\ind\{L(u,j)=L(g(j),i)\}-1/q$. The upper
+bound uses only uniformity and four-wise independence of the labels
+in a uniformly chosen row. For $q=2^s$ with $s\ge1$, we identify
+the $k=4q^2$ columns with $\F_k$. Given a surjective binary linear
+map $\pi:\F_k\to\F_2^s$, a uniform row
+$u=(a_0,a_1,a_2,a_3)$ in $\F_2^s\times\F_k^3$ has labels
 \[
  L(u,j)=a_0+\pi(a_1j+a_2j^2+a_3j^3).
 \]
-Equivalently, project a uniform polynomial of degree at most three
-over $\F_k$, since its projected constant term is uniform on $\F_2^s$.
+This has the same law as the projection of a uniform polynomial of
+degree at most three over $\F_k$, since its projected constant term
+is uniform on $\F_2^s$.
 Evaluation at four distinct points is invertible on
 the four coefficients by the Vandermonde determinant. The projected
 labels are therefore four-wise independent and uniform. This gives
@@ -809,11 +920,12 @@ $2B^2k^2/q=2^{17}q^{17}$ source letters.
 
 \subsection{An unbounded gain from two letters}\label{sec:two}
 
-How much of the gain really requires a long search for identical
-records? We now change the lookup so that \emph{any} two records can
-be paired. A message specifies a change of coordinates taking one
-record to the other. Each receiver can undo the change on just the
-coordinate it sees.
+The code of Section~\ref{sec:code} needs a long block to find enough
+identical records with opposite tags. We now change the lookup so
+that \emph{any} two records with opposite tags can be paired. A
+message specifies a change of coordinates taking one record to the
+other. Each receiver can apply the change or its inverse to the
+individual symbols it observes.
 
 Let $R_{\mathrm{HB}}^{[2]}(D,D)$ be the infimum rate in the closed
 region~\eqref{eq:region} for the product source $(X^2,Y_1^2,Y_2^2)$,
@@ -831,25 +943,28 @@ Here $b_{64}$ is the bit count of a deterministic length-$64$ code
 meeting both budgets. Both comparisons use the same source.
 
 \paragraph{The lookup.}
-Write $q=2^s$, put $A=\F_2^s$, $r=4q^3$ and $F=\F_r$, and fix a
-surjective binary linear map $\pi:F\to A$. As in
-Section~\ref{sec:sharper}, use $\U=A\times F^3$ and write
+For $q=2^s$, let $A=\F_2^s$, $r=4q^3$ and $F=\F_r$. As in
+Section~\ref{sec:sharper}, a surjective binary linear map
+$\pi:F\to A$ associates to each row $u\in\U=A\times F^3$ the function
 \[
  \lambda_u(a)=u_0+\pi(u_1a+u_2a^2+u_3a^3).
 \]
-The new feature is an offset in the question. Set
+An offset $b$ in the question lets us translate the lookup value
+without changing the polynomial,
 \[
  \J=F\times A,\qquad L(u,(a,b))=\lambda_u(a)+b .
 \]
 Thus $B=qr^3$, $k=rq$, $d=B+k\le 2^7 q^{10}$, and the lookup is
 balanced by the uniform constant term. In particular $S=2^8q^{14}$
-and the source alphabet has $2m=2^{17}q^{27}$ letters. Use the source
-of Section~\ref{sec:records} with independent uniform side replacements as in Section~\ref{sec:noisy}, now with
+and the source alphabet has $2m=2^{17}q^{27}$ letters. The source
+of Section~\ref{sec:records} undergoes the independent uniform
+side-information replacements of Section~\ref{sec:noisy}, now with
 probability $\eta=2^{-18}$.
 
 \paragraph{Bounding one letter.}
-Offsets at the same $a$ are dependent. Group them before taking
-moments. For fixed $g,i$ and a nonnegative unit vector $y$ let
+The labels for different offsets at a given $a$ depend on the same
+polynomial evaluation. We therefore sum over the offsets before
+taking moments. For fixed $g,i$ and a nonnegative unit vector $y$ let
 \[
  Z_{ia}=\sum_{b\in A}y_{(a,b)}
  \left(\ind\{\lambda_u(a)=L(g(a,b),i)-b\}-1/q\right),
@@ -858,12 +973,13 @@ moments. For fixed $g,i$ and a nonnegative unit vector $y$ let
 where $g(a,b)$ denotes $g((a,b))$ and $w_a\ge0$.
 For uniform $u$ these variables are centered and four-wise independent
 over distinct $a$ by the polynomial evaluation argument above.
-We have $|Z_{ia}|\le\sqrt q\,w_a$ and $\E Z_{ia}^2\le w_a^2$. Indeed, group the weights by the requested
-label $c=L(g(a,b),i)-b$ and call their sums $s_c$. The uncentered
+We have $|Z_{ia}|\le\sqrt q\,w_a$ and $\E Z_{ia}^2\le w_a^2$.
+Indeed, let $s_c$ be the sum of the weights $y_{(a,b)}$ requesting
+label $c=L(g(a,b),i)-b$. The uncentered
 second moment is $q^{-1}\sum_c s_c^2\le q^{-1}(\sum_b y_{(a,b)})^2
 \le w_a^2$.
 
-Put $Z_i=\sum_a Z_{ia}$. The diagonal sum in $Z_i^2$ is at most $q$.
+For $Z_i=\sum_a Z_{ia}$, the diagonal sum in $Z_i^2$ is at most $q$.
 The remaining sum $C_i=2\sum_{a<a'} Z_{ia}Z_{ia'}$ has second
 moment at most $4\sum_{a<a'}w_a^2w_{a'}^2\le 2$, by orthogonality
 of distinct pairs in any fixed ordering of $F$. Hence
@@ -885,10 +1001,10 @@ $\log m=2\log S-\log q$.
 \paragraph{A change of coordinates.}
 For $\delta\in F$ let $P_\delta$ shift the polynomial argument by
 $-\delta$, so $\lambda_{P_\delta u}(x)=\lambda_u(x-\delta)$.
-To define this on the coefficients, lift $u_0$ to any element of
-$F$, translate the polynomial, then project its constant term.
-Changing the lift adds a constant in $\ker\pi$ and has no effect.
-The inverse is $P_{-\delta}$.
+On coefficients, $P_\delta$ is obtained by lifting $u_0$ to any
+preimage in $F$, translating the polynomial and projecting its new
+constant term. Changing the lift adds a constant in $\ker\pi$ and
+has no effect. The inverse is $P_{-\delta}$.
 
 For $w\in\U$ and $c\in A$, the two bijections
 \[
@@ -896,18 +1012,19 @@ For $w\in\U$ and $c\in A$, the two bijections
  (a,b)\longmapsto(a+\delta,b+c-\lambda_w(a+\delta))
 \]
 add $c$ to the lookup value, since the two occurrences of
-$\lambda_w(a+\delta)$ cancel. Apply such a pair to $(u,j)$ and
-another to $(v,i)$, with separate choices of $\delta,w$ but a
-\emph{shared} $c$. This preserves the defining equality of $E$.
+$\lambda_w(a+\delta)$ cancel. We transform $(u,j)$ and $(v,i)$
+with separate choices of $\delta,w$ but a \emph{shared} $c$.
+Both labels then change by the same amount, preserving the defining
+equality of $E$.
 There are $q(rB)^2=m$ parameter tuples. Given any two records, exactly
 one tuple sends the first to the second. The change of the common
 label fixes $c$, the first coordinates of the two questions in $\J$
 fix the shifts, and the target rows fix the translations $w$.
 The offsets then agree by the lookup equations.
 
-Order an opposite-tag pair with tag zero first, and denote its records
-by $(u,j,i,v)$ and $(u',j',i',v')$. With the tuple and the true side
-symbols the reconstructions, in position order, are
+For a pair of opposite tags, let $(u,j,i,v)$ be the record with
+tag zero and $(u',j',i',v')$ the record with tag one. In that order,
+the tuple and the true side symbols give the reconstructions
 \[
  \begin{array}{c@{\quad}c@{\quad}c}
         &\text{observations}&\text{answers}\\
@@ -919,71 +1036,94 @@ Each receiver applies the inverse map to its second symbol and the
 forward map to its first. Each answer thus depends on only one side
 symbol once the tuple and tags are known.
 
-\paragraph{Attaining the posterior bound.}
-The same transformations resolve the prior constraint for this lookup.
-With deterministic sides and zero distortion we have exactly
-\[
- \HB(0,0)=\log m-\tfrac12\log S-\log\rho .
-\]
-Start with an independent fair tag. For tag zero, use the maximizing
-posterior from the singular vectors above. Draw a record from it and,
-independently, a uniform parameter tuple. Transform the record using
-the tuple.
-The transformed record is uniform, by uniqueness of the tuple between
-any two records. Given the tuple, we have merely relabeled the questions
-and answers by separate bijections. Each answer is still a function
-of its own question, and the posterior still attains equality.
-For tag one perform the same experiment and then interchange $(u,j)$
-with $(v,i)$.
-This exchanges the receivers' roles and preserves the uniform law.
-
-Take the tuple and tag as $W$, with constant refinements. The joint law
-just constructed has the required source marginal and so defines a
-kernel given $X$. The two common costs are equal by the role exchange.
-Their mean is $\log m-\tfrac12\log S-\log\rho$ by the entropy
-identity in Proposition~\ref{prop:lower}, with both conditional answer
-entropies zero. This attains the lower bound.
-
 \paragraph{Two letters.}
-Return to the noisy source. Take a common description consisting of
-both tags and, for opposite tags, the parameter tuple. For equal tags include both demands at
-each position instead, with at most $S$ possibilities per position.
-The refinements are constant. The entropy of the description bounds
-both conditional information costs and is at most
+For two independent samples of the noisy source the common
+description includes both true tags. With probability $1/2$ the
+tags differ, and the encoder includes the unique tuple mapping the
+tag-zero record to the tag-one record. When the tags agree, the
+encoder includes both demands at each position, with at most $S$
+possibilities per position. The refinements are constant. Both
+conditional information costs are bounded by the entropy of the
+common description, which is at most
 \[
  2+\tfrac12\log m+\tfrac12\log S^2 .
 \]
-Use a fixed output for a side symbol of the wrong type. A replacement
-can cause an error only in the answer using that symbol, so the
-expected loss per coordinate is at most $\eta$. Dividing the entropy
-bound by two gives $1+\log S-\tfrac14\log q$ bits per sample.
+The transmitted tags identify the expected type of each side
+symbol. A decoder uses a fixed output for a symbol of the wrong
+type. Since each answer uses at most one side symbol, its error
+probability is at most $\eta$. Dividing the entropy bound by two
+gives $1+\log S-\tfrac14\log q$ bits per sample.
 
 \paragraph{A fixed-length broadcast.}
-Send all $64$ tags. When each tag occurs at least $16$ times, match
-the first $16$ positions of each tag in order. Send a tuple for each
-pair and both demands at each of the $32$ remaining positions.
-Otherwise pad the message and let both receivers use fixed outputs.
-All alphabet sizes used for these indices are powers of two, so
+Once the tags are specified, each pair saves $2\log S-\log m=\log q$
+bits over sending both demands at each position. To match the saving of $\tfrac14\log q$
+bits per sample with a fixed message length, the encoder reserves
+space for $16$ pairs in a block of $64$ samples.
+The message begins with all $64$ tags. If each tag
+occurs at least $16$ times, the first $16$ positions of each tag
+are paired in order. The message then specifies one tuple per pair
+and both demands at each of the $32$ remaining positions. Otherwise
+the encoder pads the rest of the message and the receivers use fixed
+outputs. All index alphabets have sizes that are powers of two, so
 \[
  \frac{b_{64}}{64}=\frac{64+16\log m+32\log S}{64}
  =1+\log S-\tfrac14\log q .
 \]
-The transmitted tags tell the receivers which case applies.
-The smaller tag count falls below $16$ in two disjoint binomial tails.
-On the complementary event we charge at most $\eta$ per answer, so
-each receiver has expected average loss at most
+The transmitted tags tell both receivers which case applies.
+The event that the smaller tag count falls below $16$ consists of
+two disjoint binomial tails. On its complement each answer has
+error probability at most $\eta$, so each receiver has expected
+average loss at most
 \[
  2^{-63}\sum_{j=0}^{15}\binom{64}{j}+2^{-18}<2^{-15}.
 \]
 Subtracting the common rate upper bound from~\eqref{eq:two-lower}
 and using $\log d\le7+10\log q$ proves~\eqref{eq:two}.
 Repeating this code gives the same operational upper bound.
-More generally, for any integer $0\le t\le n/2$, specifying $t$ pairs this way gives
+
+More generally, for any integer $0\le t\le n/2$, reserving space
+for $t$ pairs in a block of length $n$ gives
 rate $1+\log S-(t/n)\log q$ and loss at most
-$2^{1-n}\sum_{0\le j<t}\binom nj+\eta$. For any $0<\alpha<1/2$,
-take $t=\lfloor\alpha n\rfloor$. The binomial tail tends to zero by
-the law of large numbers, so one block length suffices for all $q$
-at the fixed budget $D>\eta$.
+$2^{1-n}\sum_{0\le j<t}\binom nj+\eta$. For $t=\lfloor\alpha n\rfloor$
+with any fixed $0<\alpha<1/2$, the binomial tail tends to zero by
+the law of large numbers. Thus one block length suffices for all
+$q$ at the fixed budget $D>\eta$.
+
+\paragraph{Attaining the posterior bound.}
+The same transformations also allow us to average maximizing posteriors
+to the uniform prior. For this lookup with deterministic side
+information and zero distortion we obtain
+\[
+ \HB(0,0)=\log m-\tfrac12\log S-\log\rho .
+\]
+Let $Z_*$ have the maximizing posterior constructed from the singular
+vectors for tag zero, $\Theta$ be a uniform parameter tuple and $T$
+be a fair bit, all mutually independent. The image
+of $Z_*$ under $\Theta$ is uniform on $E$, since exactly one tuple
+maps any given record to any prescribed record. Conditional on
+$\Theta$, the transformation merely relabels the questions and
+answers by separate bijections. Each answer remains a function of its
+own question, and equality in Lemma~\ref{lem:post} is preserved.
+
+If the image is $(u,j,i,v)$, the source record $Z$ is $(u,j,i,v)$
+for $T=0$ and $(v,i,j,u)$ for $T=1$. This interchange preserves
+the uniform law and exchanges the roles of the two receivers.
+Consequently $X=(T,Z)$ has the required prior, and the joint law
+defines a kernel for $W=(T,\Theta)$ given $X$. With constant
+refinements the two common costs are equal by symmetry. Since both
+conditional answer entropies vanish, the entropy identity in the
+proof of Proposition~\ref{prop:lower} gives their mean as
+$\log m-\tfrac12\log S-\log\rho$, attaining the lower bound.
+
+\paragraph{Concluding remarks.}
+The Heegard--Berger single-letter bound can strictly exceed the
+operational rate for two decoders even with full joint support and
+positive distortion budgets. The general rate--distortion function
+remains undetermined. Even for the deterministic binary lookup, our
+bounds leave the operational rate at vanishing loss between $23$ and
+$23.5$ bits per sample. The examples also leave open whether a
+separation can occur when both decoders seek the same source symbol
+under Hamming loss at positive distortion.
 
 \section*{Verification}
 The companion program checks the field arithmetic, distinct mask
