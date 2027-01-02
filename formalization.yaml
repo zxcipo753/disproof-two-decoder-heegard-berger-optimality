@@ -1,0 +1,198 @@
+version: v0.4
+project:
+  name: A counterexample to single-letter optimality in the two-decoder Heegard–Berger problem
+  description: >-
+    The two-decoder Heegard–Berger single-letter scheme is achievable
+    but can overestimate the rate required for a finite memoryless source.
+    Each decoder has Hamming loss on a different function of the source.
+    The first example has deterministic side information. In the second,
+    each decoder's entire side symbol is independently replaced by a uniform
+    draw with probability 2⁻¹⁰⁰ per sample, giving full joint support.
+    In both examples, at equal budgets 2⁻¹⁵, a deterministic fixed-length
+    code of length 2⁷⁹ gives an operational upper bound of 96257/4096 bits
+    per sample. The infimum over the closed single-letter region exceeds
+    579533/24576, giving a gap greater than 1991/24576 bits per sample.
+    A permutation cover pairs complementary demands across positions.
+    A posterior entropy inequality bounds every finite auxiliary scheme
+    through a prediction matrix norm, estimated by fourth moments for a
+    binary lookup. A separate family with deterministic side information
+    has gap at least (log₂ q)/2 − 1 at vanishing expected loss for each
+    integer q ≥ 2, hence unbounded gaps as the finite alphabets grow.
+  url: https://github.com/zxcipo753/disproof-two-decoder-heegard-berger-optimality
+  license: MIT
+  authors:
+    - name: Qian Peng
+      orcid: "0009-0009-2486-2485"
+    - name: Peiwei Wu
+  responsible_maintainers:
+    - name: Qian Peng
+      orcid: "0009-0009-2486-2485"
+
+classification:
+  arxiv: [cs.IT, math.IT]
+  msc2020: [94A34, 94A29, 94A17]
+
+# Palomar derives result_origin: source-based from the formalizes relationships.
+sources:
+  - type: paper
+    title: A counterexample to single-letter optimality in the two-decoder Heegard–Berger problem
+    authors: [Qian Peng, Peiwei Wu]
+    id: "doi:10.5281/zenodo.25694134"
+    location: Zenodo preprint v1.0.0, 28 December 2026, results 1–6
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      The original proof record identifies this manuscript by its DOI and
+      file digest. The six numbered statements are unchanged in v1.0.1
+      (doi:10.5281/zenodo.25695735) and v1.0.2 (doi:10.5281/zenodo.25704045).
+      All three versions share the concept DOI 10.5281/zenodo.25694133.
+  - type: paper
+    title: A counterexample to single-letter optimality in the two-decoder Heegard–Berger problem
+    authors: [Qian Peng, Peiwei Wu]
+    id: "doi:10.5281/zenodo.25704045"
+    location: Zenodo preprint v1.0.2, 28 December 2026, results 1–6 in sections 1–6
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      Current manuscript used for the statement comparison. This is a revision
+      of the same work under concept DOI 10.5281/zenodo.25694133. Its Section 7
+      and companion program are outside the formalization.
+  - type: paper
+    title: Rate distortion when side information may be absent
+    authors: [Chris Heegard, Toby Berger]
+    id: "doi:10.1109/TIT.1985.1057103"
+    location: IEEE Transactions on Information Theory 31(6), 727–734 (1985)
+    relationship: background
+    note: >-
+      Theorem 2 proposed the bound. We test universal optimality of its
+      two-decoder specialization. The degraded case in Theorem 3 is unaffected.
+  - type: paper
+    title: Rate Distortion With Side-Information at Many Decoders
+    authors: [Roy Timo, Terence Chan, Alex Grant]
+    id: "doi:10.1109/TIT.2011.2158472"
+    location: IEEE Transactions on Information Theory 57(8), 5240–5257 (2011)
+    relationship: background
+    note: >-
+      In arXiv:0901.1705, Example 2 gives the two-decoder upper bound.
+      Example 3 shows how the proposed bound can underestimate the rate
+      for three or more decoders. The three-decoder formula gives zero
+      while a positive rate is necessary. Here the achievable two-decoder
+      expression overestimates the operational rate.
+  - type: paper
+    title: Source Coding Problems With Conditionally Less Noisy Side Information
+    authors: [Roy Timo, Tobias J. Oechtering, Michèle Wigger]
+    id: "doi:10.1109/TIT.2014.2337297"
+    location: IEEE Transactions on Information Theory 60(9), 5516–5532 (2014)
+    relationship: background
+    note: >-
+      Lemma 2 supplies the common and private rate terms. We allow all
+      finite auxiliaries without its cardinality caps and take the closure
+      of the upward region. Remark 1(iv) distinguishes the multi-decoder
+      failure. Theorem 6 treats vanishing loss on a function A of X at
+      decoder 1 when Y₂ is conditionally less noisy than Y₁ given A
+      and H(A | Y₁) ≥ H(A | Y₂).
+  - type: paper
+    title: The Rate-Distortion Function for Product of Two Sources With Side-Information at Decoders
+    authors: [Shun Watanabe]
+    id: "doi:10.1109/TIT.2013.2266654"
+    location: IEEE Transactions on Information Theory 59(9), 5678–5691 (2013)
+    relationship: background
+    note: Joint coding can improve on separate coding for components degraded in opposite orders.
+  - type: paper
+    title: On the Capacity of Computation Broadcast
+    authors: [Hua Sun, Syed Ali Jafar]
+    id: "doi:10.1109/TIT.2019.2959760"
+    location: IEEE Transactions on Information Theory 66(6), 3417–3434 (2020)
+    relationship: background
+    note: Provides the computation broadcast setting for comparing nonlinear demands at vanishing loss.
+  - type: paper
+    title: Graph-Theoretic Bounds for Non-Linear Function Computation Broadcast
+    authors: [Derya Malak, Vijith Kumar K. P., M. Reza Deylam Salehi]
+    id: "arXiv:2610.08202"
+    location: arXiv preprint, 6 October 2026
+    relationship: background
+    note: Corollary 1 motivates the comparison with a common description built from independent sets.
+  - type: paper
+    title: Optimal bounds on the classical value of the repeated CHSH game
+    authors: [Andris Ambainis]
+    id: "arXiv:2608.16439"
+    location: arXiv preprint, 17 August 2026
+    relationship: background
+    note: Section 3.1 gives a scalar relaxation compared in the manuscript with the normalized prediction norm.
+  - type: paper
+    title: "Lossy Gray–Wyner Coding With Side Information: Nested-Envelope Duality and Cut-Set Separation"
+    authors: [Gökhan Mergen]
+    id: "https://www.gokhanmergen.com/agentic-information-theory/papers/gray-wyner-lossy-dual-certificates.html"
+    location: Agentic Information Theory preprint, 20 December 2026
+    relationship: background
+    note: >-
+      The binary erasure and symmetric channel comparison concerns special
+      diagonal regimes and a cut-set bound. Our binary labels serve a different source model.
+
+related_formalizations:
+  - id: "doi:10.5281/zenodo.25695735"
+    relationship: builds-on
+    note: >-
+      The authors distributed identical proof sources in the v1.0.1 and
+      v1.0.2 releases of HB-Lean4-verified.tar.gz. This repository
+      retains HB.lean and 12 of the 28 HB modules unchanged. The other
+      16 modules include explicit numeric casts, seven helper theorems
+      extracted from proof fields and corresponding proof adjustments.
+      The Challenge restates the definitions and theorem types using only
+      Mathlib imports. The Solution re-exports the local proofs through HB.
+
+automation:
+  methods:
+    - method: agent
+      tool_setup: Antigravity
+    - method: agent
+      tool_setup: Codex
+  notes: >-
+    The authors jointly credit Antigravity and Codex with proof exploration,
+    Lean formalization, verification scripting and manuscript drafting. The
+    source gives no finer division of those tasks. Codex also prepared this
+    statement file, configuration and documentation and checked source alignment.
+review:
+  status: agent-reviewed
+  reviewers: [Codex]
+  notes: >-
+    Qian Peng and Peiwei Wu report reviewing and revising the manuscript and
+    formalization scope. Codex compared all 19 selected declarations with
+    the local proofs, the archived sources and the v1.0.2 manuscript.
+    The Colab lake comparator --paranoid run reported for commit
+    d646b3c8a33e3b7b52d49dcefd8e55e8fd1300aa exited 0. All six kernels
+    accepted the solution, including Lean paranoid, NanoDa and Lean default.
+    lean4lean checked 28,832 declarations. con-leche and con-ron each
+    accepted 28,835 with --verified. The sandbox was disabled and the
+    transcript does not print the commit hash. This is preliminary evidence.
+    No independent human review, protected Palomar verification or registration
+    is claimed.
+
+scope:
+  included: >-
+    Theorem 1, Lemma 2, Proposition 3, Lemma 4, Proposition 5 and Lemma 6,
+    represented by the first 12 selections in comparator.json. Seven further
+    theorems check Hamming loss and the product, kernel, uniform and
+    replacement laws. The README describes all 19 in configuration order.
+  conventions: >-
+    Operational achievability uses simultaneous upper limits over positive
+    block lengths tending to infinity. Rates are extended-real infima.
+    The one-letter region closes the upward union over finite joint kernels.
+    Disjoint summands carry the tag. The perturbation replaces the whole
+    symbol independently with probability 2⁻¹⁰⁰, uniformly over the union.
+    The norm ranges over all real unit vectors. The binary construction
+    permits every additive coordinate isomorphism on the pair of field elements.
+  excluded: >-
+    Section 7, including single-posterior sharpness, the two-position
+    comparison, further rate bounds, the gap above 1/9, quadratic column
+    estimates and the projected polynomial construction. The companion
+    Python program and polynomial-basis byte implementation are outside
+    scope. The codebook is proved to exist without enumeration.
+  permitted_axioms: [propext, Quot.sound, Classical.choice]
+known_gaps:
+  - The exact general operational rate–distortion region and exact rates for these examples remain open in the manuscript.
+  - The general binary BSC/BEC problem with Hamming loss on the source remains open in the manuscript.
+  - Lean proves a gap greater than 1991/24576 for both fixed examples. Section 7's stronger gap above 1/9 and its other additional estimates are outside the proof.
+  - The proof does not certify the polynomial-basis byte implementation, the companion verify.py program or its numerical experiments.
+  - The general achievability theorem for the single-letter bound is background. The formal result compares the two defined regions.
+  - No independent novelty or priority determination has been made.

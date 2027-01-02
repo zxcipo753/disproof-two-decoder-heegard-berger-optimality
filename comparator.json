@@ -1,0 +1,26 @@
+{
+  "challenge_module": "HBChallenge",
+  "solution_module": "HBSolution",
+  "theorem_names": [
+    "HB.main",
+    "HB.binary_example",
+    "HB.Record.witness",
+    "HB.Family.unbounded",
+    "HB.covering",
+    "HB.Record.block_code",
+    "HB.Record.vanishing",
+    "HB.Record.op_zero",
+    "HB.Record.log_card",
+    "HB.Record.posterior",
+    "HB.Record.lower",
+    "HB.Binary.norm",
+    "HB.hamming_nonneg",
+    "HB.Law.iid_total",
+    "HB.Law.extend_total",
+    "HB.uniform_nonneg",
+    "HB.uniform_total",
+    "HB.repl_nonneg",
+    "HB.repl_total"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

@@ -1,0 +1,30 @@
+name = "HB"
+defaultTargets = ["HB", "HBSolution"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+
+[[lean_lib]]
+name = "HB"
+[lean_lib.leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+warningAsError = true
+
+[[lean_lib]]
+name = "HBChallenge"
+[lean_lib.leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+warningAsError = false
+# Intentional theorem placeholders belong only to the Challenge.
+weak.warn.sorry = false
+
+[[lean_lib]]
+name = "HBSolution"
+[lean_lib.leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+warningAsError = true
